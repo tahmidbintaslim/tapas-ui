@@ -26,7 +26,8 @@ export function Reveal({ children, delay = 0, className }: { children: React.Rea
           io.disconnect();
         }
       },
-      { threshold: 0.2 },
+      // Any visible pixel 10% above the fold: a ratio threshold never fires on sections taller than ~5 screens.
+      { rootMargin: "0px 0px -10% 0px" },
     );
     io.observe(el);
     return () => io.disconnect();
