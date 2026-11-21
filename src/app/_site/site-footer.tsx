@@ -42,7 +42,7 @@ const COLUMNS = [
 ];
 
 const linkClass =
-  "rounded-sm transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
+  "[@media(pointer:coarse)]:inline-block [@media(pointer:coarse)]:py-1.5 rounded-sm transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
 
 export async function SiteFooter() {
   const stars = await getStarCount();
