@@ -1,3 +1,4 @@
+import React from "react";
 import { pageMeta } from "@/app/_site/meta";
 import { CopyButton } from "@/app/_site/copy-button";
 import { PRESETS, buildTheme } from "@/app/themes/_lib/theme";
@@ -54,10 +55,10 @@ export default function Colors() {
             <H2 id={slug(g.title)}>{g.title}</H2>
             <P>{g.about}</P>
             <div className="overflow-x-auto rounded-xl border">
-              <table className="w-full min-w-[34rem] text-left text-sm">
+              <table className="w-full text-left text-sm">
                 <thead className="bg-muted/60 text-xs text-muted-foreground">
                   <tr>
-                    <th scope="col" className="px-4 py-2.5 font-medium">
+                    <th scope="col" className="px-3 py-2.5 font-medium sm:px-4">
                       Variable
                     </th>
                     <th scope="col" className="px-2 py-2.5 font-medium">
@@ -66,10 +67,10 @@ export default function Colors() {
                     <th scope="col" className="px-2 py-2.5 font-medium">
                       Dark
                     </th>
-                    <th scope="col" className="px-4 py-2.5 font-medium">
+                    <th scope="col" className="hidden px-4 py-2.5 font-medium sm:table-cell">
                       Used for
                     </th>
-                    <th scope="col" className="px-4 py-2.5 text-right font-medium">
+                    <th scope="col" className="px-3 py-2.5 text-right font-medium sm:px-4">
                       Sections
                     </th>
                   </tr>
@@ -77,11 +78,26 @@ export default function Colors() {
                 <tbody className="divide-y">
                   {g.tokens.map((t) => (
                     <tr key={t.name} className="align-top">
-                      <th scope="row" className="px-4 py-3 font-normal">
+                      <th scope="row" className="px-3 py-3 font-normal sm:px-4">
                         <span className="flex items-center gap-1">
-                          <code className="whitespace-nowrap font-mono text-[13px]">--{t.name}</code>
+                          <code className="font-mono text-xs sm:text-[13px]">
+                            {/* Long names may break after a hyphen, never inside "--". */}
+                            --
+                            {t.name.split("-").map((part, i) => (
+                              <React.Fragment key={i}>
+                                {i > 0 && (
+                                  <>
+                                    -<wbr />
+                                  </>
+                                )}
+                                {part}
+                              </React.Fragment>
+                            ))}
+                          </code>
                           <CopyButton text={`var(--${t.name})`} label={`Copy var(--${t.name})`} className="sr-only focus:not-sr-only" />
                         </span>
+                        {/* Phones: the description sits under the name instead of in its own column. */}
+                        <span className="mt-1 block text-[13px] leading-snug text-muted-foreground sm:hidden">{t.use}</span>
                       </th>
                       <td className="px-2 py-3">
                         <Swatch value={sample.light[`--${t.name}`]} mode="light" />
@@ -89,9 +105,9 @@ export default function Colors() {
                       <td className="px-2 py-3">
                         <Swatch value={sample.dark[`--${t.name}`]} mode="dark" />
                       </td>
-                      <td className="px-4 py-3 text-muted-foreground">{t.use}</td>
-                      <td className="px-4 py-3 text-right font-mono text-[13px] tabular-nums">
-                        {usage[t.name] || <span className="whitespace-nowrap font-sans text-xs text-muted-foreground">via shadcn</span>}
+                      <td className="hidden px-4 py-3 text-muted-foreground sm:table-cell">{t.use}</td>
+                      <td className="px-3 py-3 text-right font-mono text-[13px] tabular-nums sm:px-4">
+                        {usage[t.name] || <span className="font-sans text-xs text-muted-foreground">via shadcn</span>}
                       </td>
                     </tr>
                   ))}
