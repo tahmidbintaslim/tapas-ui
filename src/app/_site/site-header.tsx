@@ -10,6 +10,7 @@ import { StarButton } from "./star-button";
 const NAV = [
   { label: "Sections", href: "/docs/sections" },
   { label: "Templates", href: "/templates" },
+  { label: "Themes", href: "/themes" },
   { label: "Docs", href: "/docs" },
   // Help is the FAQ, which links on to Support; Contribute lives in the footer and the docs Help group.
   { label: "Help", href: "/docs/faq" },
