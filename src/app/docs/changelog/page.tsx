@@ -16,6 +16,7 @@ const RELEASES: { date: string; label: string; items: { pr: number; text: string
     items: [
       { pr: 49, text: "Fixed a home page section that never appeared on phones; larger footer links on touch screens." },
       { pr: 50, text: "Form fields are 16px on phones, so iOS Safari no longer zooms the page when you tap one." },
+      { pr: 51, text: "Theme builder at /themes, and a Colors page listing every CSS variable and where sections use it." },
     ],
   },
   {
