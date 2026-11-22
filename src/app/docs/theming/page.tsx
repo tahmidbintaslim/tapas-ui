@@ -18,6 +18,11 @@ export default function Theming() {
           surfaces use <C>--muted</C>, <C>--muted-foreground</C>, <C>--card</C> and <C>--border</C>. Change them and
           every section follows. The swatches on each section page do exactly this, scoped to the preview.
         </P>
+        <P>
+          <A href="/docs/colors">Colors</A> lists every variable, what it is for and how many sections use it. The{" "}
+          <A href="/themes">theme builder</A> lets you pick an accent, neutrals and radius, see real sections in them and
+          copy the whole globals.css, with contrast checked.
+        </P>
         <CodeBlock
           label="app/globals.css"
           code={`:root {
