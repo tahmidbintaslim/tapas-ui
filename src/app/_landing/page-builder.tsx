@@ -333,7 +333,7 @@ export function PageBuilder() {
                 const value = e.target.value as "centered" | "split";
                 transition(() => setHeroLayout(value));
               }}
-              className="rounded-md border bg-card px-2 py-1 text-foreground focus-visible:outline-2 focus-visible:outline-brand"
+              className="rounded-md border bg-card px-2 py-1 text-base text-foreground md:text-[13px] focus-visible:outline-2 focus-visible:outline-brand"
             >
               <option value="centered">Centered</option>
               <option value="split">Split</option>

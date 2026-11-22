@@ -10,4 +10,12 @@ describe("Contact", () => {
     expect((screen.getByLabelText("Email") as HTMLInputElement).type).toBe("email");
     expect(screen.getByRole("link", { name: "hi@example.com" })).toBeTruthy();
   });
+  it("fields are 16px on phones so iOS Safari does not zoom on focus", () => {
+    render(<Contact title="Talk to us" action="/api/contact" />);
+    for (const label of ["Name", "Email", "Message"]) {
+      const cls = screen.getByLabelText(label).className.split(" ");
+      expect(cls).toContain("text-base");
+      expect(cls).not.toContain("text-sm");
+    }
+  });
 });

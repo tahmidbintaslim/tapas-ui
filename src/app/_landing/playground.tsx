@@ -67,7 +67,7 @@ export function Playground({ sources }: { sources: Record<string, { plain: strin
             id="pg-hero"
             value={slug}
             onChange={(e) => setSlug(e.target.value)}
-            className="rounded-md border bg-card px-2 py-1.5 focus-visible:outline-2 focus-visible:outline-brand"
+            className="rounded-md border bg-card px-2 py-1.5 text-base md:text-[13px] focus-visible:outline-2 focus-visible:outline-brand"
           >
             {PLAYGROUND.map((p) => (
               <option key={p.slug} value={p.slug}>
