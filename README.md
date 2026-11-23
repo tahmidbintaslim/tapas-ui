@@ -8,70 +8,68 @@ accessible and uses your theme.
 
 [![CI](https://github.com/tahmidbintaslim/tapas-ui/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/tahmidbintaslim/tapas-ui/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Live demo](https://img.shields.io/badge/demo-tapas--ui.vercel.app-black?logo=vercel)](https://tapasui.tahmid.space)
+[![Website](https://img.shields.io/badge/site-tapasui.tahmid.space-f5a524)](https://tapasui.tahmid.space)
 ![Next.js 15.5](https://img.shields.io/badge/Next.js-15.5-black?logo=next.js)
 ![TypeScript 5](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
 
-**Live demo:** https://tapasui.tahmid.space
+**Site and docs:** https://tapasui.tahmid.space
 
 60 copy-paste sections (heroes, pricing, proof, features, effects, product
 story, navigation and cards), almost all with an optional motion version, plus
 6 free page templates and 3 working demo sites.
 Each one installs with the shadcn CLI and lands in your repo as code you own.
 
-![Tapas UI home page in the light theme: the title "Tapas UI", a one-line description and buttons to browse the components or view the code on GitHub](docs/images/home-light.png)
+![Tapas UI home page in the dark theme: the headline "Launch pages that actually work.", an install command and a working waitlist form](docs/images/home-dark.png)
 
-| Gallery (dark theme) | Blog card with a cover image (dark theme) |
+| Theme builder | A section's docs page |
 | --- | --- |
-| ![Component gallery in the dark theme showing the interactive, pricing and statistics cards with their code snippets](docs/images/gallery-dark.png) | ![Home page section for the blog card: a card with a cover image, title, excerpt, author and date, next to a short description](docs/images/blog-card-dark.png) |
+| ![Theme builder: accent, neutrals and radius controls beside real Tapas sections in a blue theme, with contrast checks](docs/images/theme-builder-light.png) | ![Docs page for the pricing table: install command, copy buttons, theme swatches and a live preview of three pricing tiers](docs/images/section-docs-dark.png) |
+
+## Quick start
+
+In a project that already has [shadcn/ui](https://ui.shadcn.com/docs/installation):
+
+```bash
+npx shadcn@latest add https://tapasui.tahmid.space/r/hero-waitlist.json
+```
+
+- **Short names:** add `"registries": { "@tapas": "https://tapasui.tahmid.space/r/{name}.json" }`
+  to `components.json`, then `npx shadcn@latest add @tapas/pricing-table`.
+- **AI agents:** every section page has *Copy AI prompt* and *Copy MCP install*
+  buttons for Claude Code, Cursor or any agent that runs the shadcn MCP server.
+  See [CLI & AI agents](https://tapasui.tahmid.space/docs/cli).
+- **Your colors:** sections read your shadcn CSS variables. Pick an accent,
+  neutrals and radius in the [theme builder](https://tapasui.tahmid.space/themes)
+  and paste the CSS into `globals.css`; [Colors](https://tapasui.tahmid.space/docs/colors)
+  lists every variable and where sections use it.
+- **CLI (coming to npm):** `packages/tapasui` wraps the commands above as
+  `npx tapasui add hero-waitlist` and `npx tapasui list`. It is ready but not
+  published yet.
 
 ## Status
 
-- Working demo, deployed on Vercel from `main`. Not published to npm, no
-  releases yet.
-- To use a card, copy its folder from `src/components/custom/` into a Next.js
-  app that has shadcn/ui set up, plus the primitives it imports (`card`,
-  `button`, `badge`). See [Usage](#usage).
+- Live at https://tapasui.tahmid.space, deployed on Vercel from `main`.
+  Sections install from the site's shadcn registry; nothing is on npm yet.
 - CI runs lint, typecheck, unit tests and a production build on every push and
   pull request to `main`.
-- The cards have not been tested with screen readers yet. The Playground tab
-  is a placeholder on the five detail pages that have one.
-
-## What is in the box
-
-| Component | What it shows |
-| --- | --- |
-| Interactive card | Title, description, optional badge, custom content and an action button |
-| Pricing card | Plan name, price, a list of included and not included features, a call to action |
-| Statistics card | A metric with an optional icon and a percentage change (up, down or no change) |
-| Testimonial card | A quote with author, role, company, optional avatar and a star rating |
-| Feature card | An icon, title, description, optional badge and call to action, vertical or horizontal |
-| Blog card | Title, excerpt, author, date, read time, category, likes and an optional cover image, in three layouts |
+- Checked with axe on every Storybook story and on key site pages in light
+  and dark, and on phones in Chromium and WebKit (Safari's engine). Not yet tested
+  with screen readers or on real iOS devices.
 
 ## Accessibility
 
-What the cards do today. Unit tests in `src/components/custom/` check the
-markup behind each point. The trend colors were measured separately: 4.95:1
-(up) and 4.77:1 (down) on the light card, 10.08:1 and 6.21:1 on the dark card.
+What every section aims for; the details per section are on its docs page and
+in [Accessibility](https://tapasui.tahmid.space/docs/accessibility).
 
-- Every card forwards `ref` and root props (`id`, `aria-*`, `data-*`, event
-  handlers) to its root element. On the testimonial card, `role` is the
-  author's job title, so it is not passed to the root.
-- Pricing features are a real list, and each item tells screen readers whether
-  it is included; the check and cross icons are hidden from them.
-- The statistics trend is announced in words ("Up", "Down", "No change"), not by
-  color or icon alone, and its colors meet WCAG AA contrast in both themes.
-- Testimonials use `figure`, `blockquote` and `figcaption`; the stars are one
-  image labeled "Rated N out of 5".
-- The blog card is an `article` with a `time` element. When it has `href` or
-  `onClick`, the title is its only control and the whole card is clickable;
-  there is no button nested inside a link.
-- Decorative icons are `aria-hidden`, and avatars and cover images next to a
-  visible name or title use empty alt text.
-
-The demo's scroll animations run only when the visitor has not asked for
-reduced motion. Interactive behavior beyond that comes from the shadcn/ui and
-Radix UI primitives.
+- Semantic HTML first: real headings, lists, tables, `<details>` and forms
+  that work without JavaScript.
+- Text meets WCAG AA contrast in light and dark with the default theme, and
+  the theme builder keeps it there for any accent you pick.
+- Motion versions follow the visitor's reduced-motion setting, never hide
+  content before it animates, and anything moving for more than five seconds
+  has a visible pause button.
+- Buttons and controls are 44px tall on touch screens; inline and footer
+  links are at least 24px.
 
 ## Tech stack
 
@@ -86,25 +84,22 @@ Radix UI primitives.
 
 ## How it fits together
 
-- `src/components/custom/<card>/` holds each card: the component, an
-  `index.ts` export and, for most cards, a `.test.tsx` file. Cards import only
-  the `card`, `button` and `badge` primitives from `src/components/ui/` and the
-  `cn()` helper.
-- `src/app/page.tsx` is the landing page. Its example site is built only from
-  Tapas sections, and a CSS-only color picker re-themes it.
-- `src/app/docs/` holds the docs: introduction, installation, theming and one
-  page per section (`/docs/sections/<name>`) with a live preview, the real
-  source in a Code tab, the install command, usage, props and accessibility
-  notes. Previews, usage and props live in `src/app/docs/_content.tsx`.
-- Each section has Storybook stories next to it
-  (`src/components/custom/<name>/<name>.stories.tsx`), with light and dark
-  themes and the accessibility addon. The site serves the built Storybook at
-  [/storybook](https://tapasui.tahmid.space/storybook).
-- Colors come from the shadcn/ui CSS variables in `src/app/globals.css`, plus
-  a `--success` variable for positive states. Two defaults use fixed Tailwind
-  colors that do not follow the theme: the blog card's category badge
-  (`bg-gray-100 text-gray-800`, change it with `categoryColor`) and the
-  testimonial card's stars (`text-yellow-400`, `text-gray-300`).
+- `src/components/custom/<name>/` holds each section: the plain component (a
+  server component, CSS only), an optional `<name>-motion.tsx` client version
+  with the same props, tests and Storybook stories.
+- `src/components/templates/<name>/` holds the page templates, built only from
+  sections and driven by one `content` prop.
+- `registry.json` lists every section and template for the shadcn CLI;
+  `pnpm build` turns it into `public/r/`, served at `/r/<name>.json`.
+- `src/app/docs/` is the docs site: guides plus one page per section with a
+  live preview, the source, install commands, props and accessibility notes.
+- `src/app/themes/` is the theme builder; its color math lives in
+  `src/app/themes/_lib/theme.ts` and is tested for contrast and sRGB gamut.
+- `src/app/examples/` holds the three fictional demo sites (Ledgerline,
+  Patchnote, Stackwise), built only from Tapas sections.
+- Colors come from the shadcn CSS variables in `src/app/globals.css`, plus
+  `--success`. The site's own `--brand`, `--saffron`, `--paprika` and `--olive`
+  never appear in sections.
 
 ## Getting started
 
@@ -164,22 +159,6 @@ Every section has stories with light and dark themes, at
   Chromatic on every push and pull request once a `CHROMATIC_PROJECT_TOKEN`
   repository secret exists, giving a hosted Storybook per branch and visual
   review. Without the secret the job skips.
-
-## Install with the shadcn CLI
-
-Every card is a shadcn registry item, served by the demo site. In a project
-that already has shadcn/ui set up:
-
-```bash
-npx shadcn@latest add https://tapasui.tahmid.space/r/pricing-card.json
-```
-
-Items: `interactive-card`, `pricing-card`, `statistics-card`,
-`testimonial-card`, `feature-card`, `blog-card`, plus the seven landing blocks listed under
-[Landing blocks](#landing-blocks). The CLI also adds the `card`,
-`button` and `badge` primitives each card needs. The testimonial and blog cards
-use `next/image`, so they need Next.js. `pnpm build` regenerates `public/r/`
-from `registry.json`.
 
 ## Heroes
 
@@ -352,149 +331,14 @@ export default function Page() {
 
 ## Usage
 
-### Interactive card
+Every section's props, examples and notes are on its docs page, for example
+[pricing table](https://tapasui.tahmid.space/docs/sections/pricing-table).
+Two things worth knowing up front:
 
-```tsx
-import { InteractiveCard } from "@/components/custom/interactive-card";
-
-<InteractiveCard
-  title="Product launch"
-  description="Join us for the launch event."
-  badge="Live"
-  badgeVariant="destructive"
-  hoverEffect={true}
-  actionText="Register now"
-  onAction={() => alert("Registration clicked!")}
-/>;
-```
-
-### Pricing card
-
-```tsx
-import { PricingCard } from "@/components/custom/pricing-card";
-
-<PricingCard
-  name="Pro Plan"
-  description="For growing teams"
-  price={29}
-  currency="$"
-  period="month"
-  features={[
-    { text: "Unlimited projects", included: true },
-    { text: "Priority support", included: true },
-    { text: "Advanced analytics", included: true },
-    { text: "Custom integrations", included: false },
-  ]}
-  ctaText="Start free trial"
-  popular={true}
-  onSelect={() => alert("Plan selected!")}
-/>;
-```
-
-### Statistics card
-
-```tsx
-import { StatisticsCard } from "@/components/custom/statistics-card";
-import { DollarSign } from "lucide-react";
-
-<StatisticsCard
-  title="Total revenue"
-  value={45231}
-  prefix="$"
-  change={20.1}
-  changePeriod="from last month"
-  icon={DollarSign}
-/>;
-```
-
-### Testimonial card
-
-```tsx
-import { TestimonialCard } from "@/components/custom/testimonial-card";
-
-<TestimonialCard
-  testimonial="Your customer's quote goes here."
-  author="Alex Chen"
-  role="Frontend developer"
-  company="Example Inc"
-  rating={5}
-  avatar="/avatars/alex.webp"
-  variant="elevated"
-/>;
-```
-
-### Feature card
-
-```tsx
-import { FeatureCard } from "@/components/custom/feature-card";
-import { BarChart3 } from "lucide-react";
-
-<FeatureCard
-  title="Advanced analytics"
-  description="See how each page performs."
-  icon={BarChart3}
-  badge="Popular"
-  ctaText="Explore analytics"
-  onCtaClick={() => alert("Analytics clicked!")}
-  hoverEffect={true}
-/>;
-```
-
-### Blog card
-
-```tsx
-import { BlogCard } from "@/components/custom/blog-card";
-
-<BlogCard
-  title="Building modern UI components"
-  excerpt="How to build reusable UI components with TypeScript."
-  author="Sarah Wilson"
-  date="2024-01-15"
-  readTime="8 min read"
-  category="React"
-  likes={127}
-  image="/blog/building-modern-ui-components.webp"
-  href="/blog/building-modern-ui-components"
-/>;
-```
-
-The names, quotes and numbers in these examples and in the demo are sample
-content. The demo's avatar and blog cover are small WebP files in
-`public/demo/`, drawn for this project.
-
-### Customization
-
-Each card accepts a `className` that is merged onto its root element with
-`tailwind-merge`, so your classes win over the defaults:
-
-```tsx
-<InteractiveCard
-  title="Custom styled card"
-  description="This card has custom styling"
-  className="bg-primary text-primary-foreground border-0"
-/>
-```
-
-The blog card is the exception: its root is an `<article>` that wraps the
-card, so `className` there sets layout (width, margin, grid placement) and does
-not restyle the card surface. Use `variant` for that, or edit the copied file.
-
-The pricing and statistics cards use the `--success` color. When you copy
-them, also copy `--success` from the `:root` and `.dark` blocks and
-`--color-success` from the `@theme inline` block in `src/app/globals.css`.
-Light and dark themes are switched with `next-themes`.
-
-### Known limitations
-
-- `BlogCard` and `TestimonialCard` render images with `next/image`, so they need
-  Next.js. Images must be files in `public/` or URLs allowed in
-  `images.remotePatterns` in `next.config.ts`.
-- `PricingCard`, `FeatureCard`, `InteractiveCard` and `BlogCard` import the
-  `button` or `badge` primitive, which uses `@radix-ui/react-slot`. That
-  package creates a React context when it loads, so these cards crash in an
-  App Router Server Component. Render them from a Client Component (a file
-  that starts with `"use client"`).
-- The Playground tab is a placeholder on the five detail pages that have one.
+- Each section takes a `className` merged onto its root with `tailwind-merge`,
+  and passes any other attribute (`id`, `aria-*`, `data-*`, `ref`) to the root.
+- The testimonial and blog cards use `next/image`, so they need Next.js; their
+  images must be in `public/` or allowed in `images.remotePatterns`.
 
 ## Deployment
 
@@ -502,7 +346,9 @@ The demo is deployed on Vercel (project `tapas-ui`) through Vercel's
 GitHub integration: pushes to `main` update https://tapasui.tahmid.space
 and each pull request gets a preview URL (it needs a Vercel login with access
 to the project). Vercel detects Next.js and runs
-`pnpm install` and `pnpm build`; no environment variables are set.
+`pnpm install` and `pnpm build`. The only environment variables are
+`RESEND_API_KEY` and `RESEND_SEGMENT_ID`, used by the demo sites' waitlist
+route; without them the route still answers, it just stores nothing.
 
 To run the production build anywhere else:
 
@@ -515,30 +361,34 @@ pnpm start
 
 ```
 .
-├── .github/
-│   ├── workflows/ci.yml     # Lint, typecheck, test, build
-│   └── dependabot.yml       # Weekly grouped dependency updates
+├── .github/workflows/       # CI, Chromatic, npm publish for the CLI
 ├── .storybook/              # Storybook config (Next.js, a11y, themes)
 ├── docs/images/             # README screenshots
-├── public/demo/             # Sample avatar and blog cover used by the demo
+├── packages/tapasui/        # The `tapasui` CLI (npx tapasui add <section>)
+├── public/demo/             # Sample images used by previews
+├── registry.json            # shadcn registry: every section and template
 ├── src/
 │   ├── app/
-│   │   ├── _landing/        # Landing page parts (theme showcase, sketches)
+│   │   ├── _landing/        # Home page parts
 │   │   ├── _site/           # Header, footer, links, section list
 │   │   ├── docs/            # Docs pages and per-section content
-│   │   ├── globals.css      # Theme variables and Tailwind setup
-│   │   ├── layout.tsx       # Root layout and metadata
-│   │   └── page.tsx         # Landing page
+│   │   ├── examples/        # Three fictional demo sites
+│   │   ├── templates/       # Template previews
+│   │   ├── themes/          # Theme builder and its color math
+│   │   └── globals.css      # Theme variables and Tailwind setup
 │   ├── components/
-│   │   ├── custom/          # Sections and cards, with tests and stories
-│   │   └── ui/              # shadcn/ui primitives and the theme toggle
+│   │   ├── custom/          # Sections, with tests and stories
+│   │   ├── templates/       # Page templates built from sections
+│   │   └── ui/              # shadcn/ui primitives
 │   └── lib/utils.ts         # cn() class name helper
-└── vitest.config.mts        # Test setup (jsdom, "@/" alias)
+└── vitest.config.mts        # Test setup
 ```
 
 ## Roadmap
 
-- Test the cards with VoiceOver and NVDA and record the results here.
+- Publish the `tapasui` CLI to npm.
+- Test the sections with VoiceOver and NVDA, and on real iOS devices.
+- Tapas Pro: premium templates and sections (planned, not started).
 
 ## Contributing
 
@@ -553,8 +403,8 @@ licensed; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Acknowledgments
 
-- [shadcn/ui](https://ui.shadcn.com/) for the primitives and theme variables
-  these cards are built on
+- [shadcn/ui](https://ui.shadcn.com/) for the primitives, theme variables and
+  registry these sections are built on
 - [Radix UI](https://www.radix-ui.com/) for accessible primitives
 - [Tailwind CSS](https://tailwindcss.com/) for styling
 - [Lucide](https://lucide.dev/) for icons

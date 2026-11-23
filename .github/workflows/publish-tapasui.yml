@@ -1,0 +1,32 @@
+name: Publish tapasui
+
+# Publishes packages/tapasui to npm when a tag like tapasui-v0.1.0 is pushed.
+# Needs an NPM_TOKEN repository secret (granular token, read and write on tapasui).
+on:
+  push:
+    tags: ["tapasui-v*"]
+
+permissions:
+  contents: read
+  id-token: write # npm provenance
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/tapasui
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - name: Tag matches package version
+        run: test "tapasui-v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
+      - run: node bin.mjs --version
+      - run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

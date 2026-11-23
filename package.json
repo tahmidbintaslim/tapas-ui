@@ -1,7 +1,7 @@
 {
   "name": "tapas-ui",
   "version": "0.1.0",
-  "description": "Six copy-paste card components built with React, TypeScript and Tailwind CSS on shadcn/ui, with a live demo",
+  "description": "Launch pages that actually work: free waitlist, pricing and hero sections for Next.js and shadcn/ui",
   "keywords": [
     "tapas-ui",
     "ui",
