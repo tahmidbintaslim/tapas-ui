@@ -24,7 +24,7 @@ Between shadcn/ui blocks (app UI, plain) and animation-first libraries such as A
 - Today: 60 sections (11 heroes, 43 landing blocks, 6 cards), 57 with a motion version; 6 page templates; 3 demo sites; a theme builder.
 - Sections must work as React Server Components; only interactive bits are client components.
 - Dependencies stay minimal (lucide-react, shadcn primitives). No required animation library.
-- Undecided: Tapas Pro scope and price; when to publish the `tapasui` CLI to npm.
+- Undecided: Tapas Pro scope and price.
 
 ## Brand Commitments
 - Name: Tapas UI (renamed from Unicorn UI). Tagline in use: "Launch pages that actually work."
