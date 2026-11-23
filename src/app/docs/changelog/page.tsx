@@ -11,6 +11,11 @@ export const metadata = pageMeta(
 /** Hand-written from the merged pull requests on main. Dates are merge dates. */
 const RELEASES: { date: string; label: string; items: { pr: number; text: string }[] }[] = [
   {
+    date: "2026-11-23",
+    label: "23 November 2026",
+    items: [{ pr: 54, text: "The tapasui CLI (npx tapasui add <section>), a rewritten README and repo housekeeping." }],
+  },
+  {
     date: "2026-11-22",
     label: "22 November 2026",
     items: [

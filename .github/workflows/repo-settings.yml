@@ -1,0 +1,30 @@
+name: Repository settings
+
+# Keeps the repo's About box (description, website, topics) in code, so it is
+# reviewed like any other change. Runs when this file changes on main, or by hand.
+# Needs a PAT repository secret with "Administration: write" on this repo.
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/repo-settings.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  settings:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Update description, website and topics
+        env:
+          GH_TOKEN: ${{ secrets.PAT }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh repo edit "$REPO" \
+            --description "Launch pages that actually work: free waitlist, pricing and hero sections for Next.js and shadcn/ui." \
+            --homepage "https://tapasui.tahmid.space" \
+            --add-topic shadcn --add-topic shadcn-ui --add-topic nextjs --add-topic react \
+            --add-topic tailwindcss --add-topic landing-page --add-topic components \
+            --add-topic registry --add-topic waitlist --add-topic pricing
+          gh repo view "$REPO" --json description,homepageUrl,repositoryTopics

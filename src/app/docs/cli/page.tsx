@@ -12,6 +12,7 @@ export const metadata = pageMeta(
 
 const TOC = [
   { id: "url", label: "Install by URL" },
+  { id: "tapasui", label: "The tapasui CLI" },
   { id: "namespace", label: "The @tapas namespace" },
   { id: "mcp", label: "shadcn MCP server" },
   { id: "prompt", label: "Copy AI prompt" },
@@ -36,6 +37,18 @@ export default function Cli() {
           A motion version is its own item, named with <C>-motion</C>. It pulls in the plain one and the <C>motion</C> package.
         </P>
         <CopyCommand command={installCommand("pricing-table-motion")} />
+      </section>
+      <section aria-labelledby="tapasui" className="space-y-4">
+        <H2 id="tapasui">The tapasui CLI</H2>
+        <P>
+          A shortcut for the same thing: <C>tapasui</C> turns section names into these URLs and runs <C>shadcn add</C> for
+          you. <C>--motion</C> picks the motion versions, and any other flag goes straight to shadcn.
+        </P>
+        <CopyCommand command="npx tapasui add hero-waitlist pricing-table" />
+        <CopyCommand command="npx tapasui list" />
+        <P>
+          Source and releases: <A href="https://www.npmjs.com/package/tapasui">tapasui on npm</A>.
+        </P>
       </section>
       <section aria-labelledby="namespace" className="space-y-4">
         <H2 id="namespace">The {REGISTRY_NAMESPACE} namespace</H2>
