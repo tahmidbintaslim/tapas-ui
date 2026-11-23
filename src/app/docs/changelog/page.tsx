@@ -11,6 +11,30 @@ export const metadata = pageMeta(
 /** Hand-written from the merged pull requests on main. Dates are merge dates. */
 const RELEASES: { date: string; label: string; items: { pr: number; text: string }[] }[] = [
   {
+    date: "2026-11-23",
+    label: "23 November 2026",
+    items: [{ pr: 54, text: "The tapasui CLI (npx tapasui add <section>), a rewritten README and repo housekeeping." }],
+  },
+  {
+    date: "2026-11-22",
+    label: "22 November 2026",
+    items: [
+      { pr: 49, text: "Fixed a home page section that never appeared on phones; larger footer links on touch screens." },
+      { pr: 50, text: "Form fields are 16px on phones, so iOS Safari no longer zooms the page when you tap one." },
+      { pr: 51, text: "Theme builder at /themes, and a Colors page listing every CSS variable and where sections use it." },
+    ],
+  },
+  {
+    date: "2026-11-20",
+    label: "20 November 2026",
+    items: [{ pr: 42, text: "SECURITY.md and 44px touch targets on site controls." }],
+  },
+  {
+    date: "2026-11-19",
+    label: "19 November 2026",
+    items: [{ pr: 41, text: "Docs rebuilt: CLI, guides, FAQ, support, search (Ctrl K), previous and next links, edit on GitHub." }],
+  },
+  {
     date: "2026-11-17",
     label: "17 November 2026",
     items: [

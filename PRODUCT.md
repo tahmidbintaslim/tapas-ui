@@ -18,13 +18,13 @@ Between shadcn/ui blocks (app UI, plain) and animation-first libraries such as A
 ## Operating Context
 - Install via shadcn registry JSON served from `public/r/*.json` (built by `shadcn build`).
 - Users run Next.js App Router with Tailwind and shadcn tokens (`--primary`, `--muted`, etc.).
-- Docs and previews live on the Tapas site (`/blocks`, card gallery); repo `tahmidbintaslim/tapas-ui`, deployed on Vercel at `tapasui.tahmid.space`.
+- Docs and previews live on the Tapas site (`/docs/sections`, `/templates`, `/themes`); repo `tahmidbintaslim/tapas-ui`, deployed on Vercel at `tapasui.tahmid.space`.
 
 ## Capabilities and Constraints
-- Today: 6 cards (interactive, pricing, statistics, testimonial, feature, blog) and landing blocks (hero, faq, cta-banner, logo-cloud, footer; navbar and bento-grid in PR #19).
+- Today: 60 sections (11 heroes, 43 landing blocks, 6 cards), 57 with a motion version; 6 page templates; 3 demo sites; a theme builder.
 - Sections must work as React Server Components; only interactive bits are client components.
 - Dependencies stay minimal (lucide-react, shadcn primitives). No required animation library.
-- Undecided: the full section list for v1, which page templates ship first, Storybook setup.
+- Undecided: Tapas Pro scope and price.
 
 ## Brand Commitments
 - Name: Tapas UI (renamed from Unicorn UI). Tagline in use: "Launch pages that actually work."

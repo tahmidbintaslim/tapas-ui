@@ -1,6 +1,7 @@
 import { pageMeta } from "@/app/_site/meta";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -153,6 +154,9 @@ export default async function SectionPage({ params }: { params: Promise<Params> 
                   Theme
                 </span>
                 <ThemeSwatches name={`theme-${slug}`} defaultValue="zinc" />
+                <Link href="/themes" className="whitespace-nowrap text-[13px] text-muted-foreground underline-offset-4 hover:text-foreground hover:underline [@media(pointer:coarse)]:py-3">
+                  More themes
+                </Link>
               </fieldset>
             </div>
             {motion && (

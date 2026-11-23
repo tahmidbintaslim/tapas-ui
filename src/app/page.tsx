@@ -232,6 +232,12 @@ export default function Home() {
                 />
               }
             />
+            <Link
+              href="/themes"
+              className="mt-8 inline-flex min-h-10 items-center gap-1.5 rounded-full border px-4 text-sm font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-brand"
+            >
+              Build your theme <ArrowRight aria-hidden="true" className="size-4" />
+            </Link>
           </section>
 
           <NumberTickerMotion

@@ -655,7 +655,7 @@
       "name": "text-reveal",
       "type": "registry:component",
       "title": "Text reveal",
-      "description": "A large statement paragraph.",
+      "description": "A large statement paragraph; the motion version lights it word by word as you scroll.",
       "files": [
         {
           "path": "src/components/custom/text-reveal/text-reveal.tsx",
@@ -1592,7 +1592,7 @@
       "name": "logo-velocity",
       "type": "registry:component",
       "title": "Logo velocity",
-      "description": "A wrapped row of logos or names.",
+      "description": "A row of logos or names: wrapped in the plain version, a scroll-speed marquee in the motion version.",
       "files": [
         {
           "path": "src/components/custom/logo-velocity/logo-velocity.tsx",
@@ -1623,7 +1623,7 @@
       "name": "testimonial-stack",
       "type": "registry:component",
       "title": "Testimonial stack",
-      "description": "Testimonial quotes in a grid.",
+      "description": "Testimonial quotes: a grid in the plain version, a deck you flip through in the motion version.",
       "files": [
         {
           "path": "src/components/custom/testimonial-stack/testimonial-stack.tsx",

@@ -20,6 +20,7 @@ const GUIDES: DocGroup[] = [
     title: "Customization",
     links: [
       { label: "Theming", href: "/docs/theming", description: "How sections pick up your colors and radius." },
+      { label: "Colors", href: "/docs/colors", description: "Every CSS variable sections read, what it is for and where it is used." },
       { label: "Dark mode", href: "/docs/dark-mode", description: "Sections follow your .dark variables." },
       { label: "Motion", href: "/docs/motion", description: "Plain and motion versions, reduced motion and pause controls." },
       { label: "Accessibility", href: "/docs/accessibility", description: "What every section guarantees." },

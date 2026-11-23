@@ -18,7 +18,7 @@ export function FooterSimple({ brand, links, note, className, ...props }: Footer
           <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-muted-foreground">
             {links.map((l) => (
               <li key={l.href}>
-                <a href={l.href} className="hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring">
+                <a href={l.href} className="[@media(pointer:coarse)]:inline-block [@media(pointer:coarse)]:py-1.5 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring">
                   {l.label}
                 </a>
               </li>

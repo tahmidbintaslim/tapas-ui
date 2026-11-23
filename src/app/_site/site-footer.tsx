@@ -10,6 +10,7 @@ const COLUMNS = [
     links: [
       { label: "Sections", href: "/docs/sections" },
       { label: "Templates", href: "/templates" },
+      { label: "Theme builder", href: "/themes" },
       { label: "Hero", href: "/docs/sections/hero" },
       { label: "Pricing card", href: "/docs/sections/pricing-card" },
     ],
@@ -42,7 +43,7 @@ const COLUMNS = [
 ];
 
 const linkClass =
-  "rounded-sm transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
+  "[@media(pointer:coarse)]:inline-block [@media(pointer:coarse)]:py-1.5 rounded-sm transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
 
 export async function SiteFooter() {
   const stars = await getStarCount();
@@ -67,7 +68,7 @@ export async function SiteFooter() {
                 {column.links.map((link) => (
                   <li key={link.label}>
                     {/* Storybook and GitHub are not Next routes, so they get a plain link. */}
-                    {link.href.startsWith("/docs") || link.href.startsWith("/templates") ? (
+                    {link.href.startsWith("/docs") || link.href.startsWith("/templates") || link.href === "/themes" ? (
                       <Link href={link.href} className={linkClass}>
                         {link.label}
                       </Link>

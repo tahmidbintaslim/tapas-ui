@@ -32,16 +32,21 @@ pnpm build
 Then open the demo and check your change in both the light and dark themes and
 at phone width (about 390px). No page should scroll sideways.
 
-## Card and block structure
+## Section structure
 
 ```
-src/components/custom/your-card/
-├── index.ts              # Re-exports the card
-├── your-card.tsx         # The component
-└── your-card.test.tsx    # Vitest + Testing Library tests
+src/components/custom/your-section/
+├── index.ts                    # Re-exports both versions
+├── your-section.tsx            # Plain version: server component, CSS only
+├── your-section-motion.tsx     # Optional motion version, same props
+├── your-section.test.tsx       # Vitest + Testing Library tests
+└── your-section.stories.tsx    # Storybook stories (light and dark)
 ```
 
-Follow the existing cards:
+Then add it to `registry.json` (with every package it imports in
+`dependencies`) and give it a docs entry in `src/app/docs/_content*.tsx`.
+
+Follow the existing sections:
 
 - Extend `React.ComponentProps<"div">` (or the root element's props), spread
   the rest props onto the root so `ref`, `id`, `aria-*` and `data-*` reach it,

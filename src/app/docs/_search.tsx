@@ -112,7 +112,7 @@ export function DocsSearch({ pages }: { pages: DocLink[] }) {
               setActive(0);
             }}
             onKeyDown={onInputKey}
-            className="h-12 min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground"
+            className="h-12 min-w-0 flex-1 bg-transparent text-base outline-none md:text-[15px] placeholder:text-muted-foreground"
           />
           <kbd className="rounded border bg-muted px-1.5 text-[11px] text-muted-foreground">Esc</kbd>
         </div>

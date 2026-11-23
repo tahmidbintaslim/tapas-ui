@@ -1,0 +1,19 @@
+{
+  "name": "tapasui",
+  "version": "0.1.0",
+  "description": "Add Tapas UI launch-page sections (waitlist, pricing, heroes and more) to your shadcn/ui project.",
+  "keywords": ["shadcn", "shadcn-ui", "registry", "landing-page", "nextjs", "tailwindcss", "react", "cli"],
+  "homepage": "https://tapasui.tahmid.space",
+  "bugs": "https://github.com/tahmidbintaslim/tapas-ui/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tahmidbintaslim/tapas-ui.git",
+    "directory": "packages/tapasui"
+  },
+  "license": "MIT",
+  "author": "Tahmid Bin Taslim",
+  "type": "module",
+  "bin": { "tapasui": "bin.mjs" },
+  "files": ["bin.mjs", "lib.mjs", "LICENSE"],
+  "engines": { "node": ">=18" }
+}

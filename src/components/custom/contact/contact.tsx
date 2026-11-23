@@ -19,7 +19,7 @@ export interface ContactProps extends Omit<React.ComponentProps<"section">, "tit
 }
 
 const field =
-  "mt-1.5 w-full rounded-md border bg-background px-3 py-2 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50";
+  "mt-1.5 w-full rounded-md border bg-background px-3 py-2 text-base shadow-xs md:text-sm outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50";
 
 /** Contact form beside your contact details. A plain HTML form: works without JavaScript. */
 export function Contact({

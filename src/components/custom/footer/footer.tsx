@@ -31,7 +31,7 @@ export function Footer({ brand, columns, note, className, ...props }: FooterProp
               <ul className="space-y-2 text-sm text-muted-foreground">
                 {column.links.map((link) => (
                   <li key={link.href}>
-                    <a href={link.href} className="hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring">
+                    <a href={link.href} className="[@media(pointer:coarse)]:inline-block [@media(pointer:coarse)]:py-1.5 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring">
                       {link.label}
                     </a>
                   </li>
