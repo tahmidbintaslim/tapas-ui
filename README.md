@@ -8,7 +8,6 @@ accessible and uses your theme.
 
 [![CI](https://github.com/tahmidbintaslim/tapas-ui/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/tahmidbintaslim/tapas-ui/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![npm](https://img.shields.io/npm/v/tapasui?label=npm%20tapasui)](https://www.npmjs.com/package/tapasui)
 [![Website](https://img.shields.io/badge/site-tapasui.tahmid.space-f5a524)](https://tapasui.tahmid.space)
 [![Storybook](https://img.shields.io/badge/Storybook-live-ff4785?logo=storybook&logoColor=white)](https://tapasui.tahmid.space/storybook)
 ![Next.js 15.5](https://img.shields.io/badge/Next.js-15.5-black?logo=next.js)
@@ -44,15 +43,17 @@ npx shadcn@latest add https://tapasui.tahmid.space/r/hero-waitlist.json
   neutrals and radius in the [theme builder](https://tapasui.tahmid.space/themes)
   and paste the CSS into `globals.css`; [Colors](https://tapasui.tahmid.space/docs/colors)
   lists every variable and where sections use it.
-- **CLI:** `npx tapasui add hero-waitlist pricing-table` does the same in fewer
-  keystrokes (`--motion` for motion versions), and `npx tapasui list` shows every
-  section. Source in [`packages/tapasui`](packages/tapasui).
+- **CLI (not on npm yet):** [`packages/tapasui`](packages/tapasui) wraps the
+  shadcn command: `tapasui add hero-waitlist pricing-table` (`--motion` for
+  motion versions) and `tapasui list`. It has not been published, so
+  `npx tapasui` does not work yet; from your project, run
+  `node ../tapas-ui/packages/tapasui/bin.mjs add <section>` against a clone.
 
 ## Status
 
 - Live at https://tapasui.tahmid.space, deployed on Vercel from `main`.
-  Sections install from the site's shadcn registry, directly or through the
-  [`tapasui`](https://www.npmjs.com/package/tapasui) CLI on npm.
+  Sections install from the site's shadcn registry with the shadcn CLI. The
+  `tapasui` CLI in `packages/tapasui` is not published to npm yet.
 - CI runs lint, typecheck, unit tests and a production build on every push and
   pull request to `main`.
 - Checked with axe on every Storybook story and on key site pages in light
@@ -127,7 +128,10 @@ pnpm dev
 
 Then open the URL that `pnpm dev` prints (http://localhost:3000 by default).
 
-No environment variables are needed, so there is no `.env.example`. To opt
+The site needs no environment variables, so there is no `.env.example`. The
+demo sites' waitlist forms store emails only when `RESEND_API_KEY` and
+`RESEND_SEGMENT_ID` are set (see [Deployment](#deployment)); without them they
+run in demo mode. To opt
 out of Next.js telemetry, set `NEXT_TELEMETRY_DISABLED=1`.
 
 ### Scripts
@@ -367,7 +371,7 @@ pnpm start
 ├── .github/workflows/       # CI, Chromatic, npm publish for the CLI
 ├── .storybook/              # Storybook config (Next.js, a11y, themes)
 ├── docs/images/             # README screenshots
-├── packages/tapasui/        # The `tapasui` CLI (npx tapasui add <section>)
+├── packages/tapasui/        # The `tapasui` CLI (unpublished; tapasui add <section>)
 ├── public/demo/             # Sample images used by previews
 ├── registry.json            # shadcn registry: every section and template
 ├── src/
