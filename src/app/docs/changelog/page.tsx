@@ -13,7 +13,7 @@ const RELEASES: { date: string; label: string; items: { pr: number; text: string
   {
     date: "2026-11-23",
     label: "23 November 2026",
-    items: [{ pr: 54, text: "The tapasui CLI (npx tapasui add <section>), a rewritten README and repo housekeeping." }],
+    items: [{ pr: 54, text: "The tapasui CLI (not on npm yet; see the CLI docs), a rewritten README and repo housekeeping." }],
   },
   {
     date: "2026-11-22",
