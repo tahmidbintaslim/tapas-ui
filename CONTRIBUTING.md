@@ -114,3 +114,10 @@ pass icons as elements (`icon: <Zap />`), not components (`icon: Zap`).
 
 Use the issue templates. For a bug, include the card, the steps to reproduce,
 what you expected, what happened, and your browser and OS.
+
+## Releasing the tapasui CLI
+
+1. Bump `version` in `packages/tapasui/package.json` in a pull request and merge it.
+2. In GitHub Actions, run **Publish tapasui** on `main` (or push a matching
+   `tapasui-v<version>` tag). It publishes to npm with provenance and creates
+   the tag and GitHub release; a version already on npm is not published again.
