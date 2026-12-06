@@ -6,7 +6,7 @@ const add = (argv: string[]) => shadcnArgs(parseArgs(argv) as Parameters<typeof 
 
 describe("tapasui CLI", () => {
   it("turns section names into registry URLs for shadcn add", () => {
-    expect(add(["add", "hero-waitlist", "pricing-table"])).toEqual(["shadcn@latest", "add", `${REGISTRY}/r/hero-waitlist.json`, `${REGISTRY}/r/pricing-table.json`]);
+    expect(add(["add", "hero-waitlist", "pricing-table"])).toEqual(["shadcn@4.24.1", "add", `${REGISTRY}/r/hero-waitlist.json`, `${REGISTRY}/r/pricing-table.json`]);
   });
 
   it("--motion picks the motion version of every section", () => {
@@ -17,7 +17,7 @@ describe("tapasui CLI", () => {
 
   it("passes other flags through to shadcn", () => {
     expect(add(["add", "faq", "-y", "--cwd", "apps/web"])).toEqual([
-      "shadcn@latest", "add", `${REGISTRY}/r/faq.json`, "-y", "--cwd", "apps/web",
+      "shadcn@4.24.1", "add", `${REGISTRY}/r/faq.json`, "-y", "--cwd", "apps/web",
     ]);
   });
 
