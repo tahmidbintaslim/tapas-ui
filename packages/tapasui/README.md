@@ -1,4 +1,4 @@
-# tapasui
+# @tapasui/cli
 
 Add [Tapas UI](https://tapasui.tahmid.space) sections to a project that uses
 [shadcn/ui](https://ui.shadcn.com). Tapas UI is a free set of launch-page
@@ -6,9 +6,9 @@ sections for Next.js: waitlist forms that store emails, pricing that takes a
 checkout link, heroes, proof and more, each in a plain and a motion version.
 
 ```bash
-npx tapasui add hero-waitlist pricing-table
-npx tapasui add faq --motion
-npx tapasui list
+npx @tapasui/cli add hero-waitlist pricing-table
+npx @tapasui/cli add faq --motion
+npx @tapasui/cli list
 ```
 
 `add` runs `npx shadcn@latest add https://tapasui.tahmid.space/r/<section>.json`
