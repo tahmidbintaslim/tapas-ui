@@ -9,13 +9,13 @@ builder, MIT licensed. Do not add user counts, stars or benchmarks we do not hav
 
 **Install line (works today):**
 `npx shadcn@latest add https://tapasui.tahmid.space/r/hero-waitlist.json`
-Once `@tapasui/cli` is on npm: `npx @tapasui/cli add hero-waitlist pricing-table`.
+Once `@tapas-ui/cli` is on npm: `npx @tapas-ui/cli add hero-waitlist pricing-table`.
 
 ---
 
 ## Before you post (checklist)
 
-- [ ] `@tapasui/cli` published and `npx @tapasui/cli list` works (or drop the CLI line from posts)
+- [ ] `@tapas-ui/cli` published and `npx @tapas-ui/cli list` works (or drop the CLI line from posts)
 - [ ] GitHub About box: description, website, topics (needs the PAT fix)
 - [ ] Chromatic baselines accepted
 - [ ] Quick look on a real iPhone
