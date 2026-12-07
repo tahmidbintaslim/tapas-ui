@@ -76,10 +76,10 @@ function showcaseSteps() {
         <TerminalDemoMotion
           label="Terminal"
           lines={[
-            { kind: "command", text: "npx shadcn@latest add @tapas/hero-waitlist" },
+            { kind: "command", text: "npx shadcn@latest add https://tapasui.tahmid.space/r/hero-waitlist.json" },
             { kind: "output", text: "✔ Checking registry." },
             { kind: "output", text: "✔ Installing dependencies." },
-            { kind: "output", text: "✔ Created components/custom/hero-waitlist.tsx" },
+            { kind: "output", text: "✔ Installed hero-waitlist" },
           ]}
         />
       ),
