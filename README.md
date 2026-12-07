@@ -7,6 +7,7 @@ emails, the pricing buttons take a checkout link, and every section is
 accessible and uses your theme.
 
 [![CI](https://github.com/tahmidbintaslim/tapas-ui/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/tahmidbintaslim/tapas-ui/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/@tapas-ui/cli?label=%40tapas-ui%2Fcli&logo=npm)](https://www.npmjs.com/package/@tapas-ui/cli)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Website](https://img.shields.io/badge/site-tapasui.tahmid.space-f5a524)](https://tapasui.tahmid.space)
 [![Storybook](https://img.shields.io/badge/Storybook-live-ff4785?logo=storybook&logoColor=white)](https://tapasui.tahmid.space/storybook)
@@ -43,17 +44,16 @@ npx shadcn@latest add https://tapasui.tahmid.space/r/hero-waitlist.json
   neutrals and radius in the [theme builder](https://tapasui.tahmid.space/themes)
   and paste the CSS into `globals.css`; [Colors](https://tapasui.tahmid.space/docs/colors)
   lists every variable and where sections use it.
-- **CLI (not on npm yet):** [`packages/tapasui`](packages/tapasui) wraps the
-  shadcn command: `tapasui add hero-waitlist pricing-table` (`--motion` for
-  motion versions) and `tapasui list`. It has not been published, so
-  `npx tapasui` does not work yet; from your project, run
-  `node ../tapas-ui/packages/tapasui/bin.mjs add <section>` against a clone.
+- **npm CLI:** [`@tapas-ui/cli`](https://www.npmjs.com/package/@tapas-ui/cli)
+  wraps the shadcn CLI. In your shadcn project, run
+  `npx @tapas-ui/cli add hero-waitlist pricing-table` (add `--motion` for
+  motion versions), or `npx @tapas-ui/cli list` to browse the catalog.
 
 ## Status
 
 - Live at https://tapasui.tahmid.space, deployed on Vercel from `main`.
-  Sections install from the site's shadcn registry with the shadcn CLI. The
-  `tapasui` CLI in `packages/tapasui` is not published to npm yet.
+  Sections install from the site's shadcn registry, directly with shadcn or
+  through [the Tapas npm CLI](https://www.npmjs.com/package/@tapas-ui/cli).
 - CI runs lint, typecheck, unit tests and a production build on every push and
   pull request to `main`.
 - Checked with axe on every Storybook story and on key site pages in light
@@ -371,7 +371,7 @@ pnpm start
 ├── .github/workflows/       # CI, Chromatic, npm publish for the CLI
 ├── .storybook/              # Storybook config (Next.js, a11y, themes)
 ├── docs/images/             # README screenshots
-├── packages/tapasui/        # The `tapasui` CLI (unpublished; tapasui add <section>)
+├── packages/tapasui/        # The npm CLI (@tapas-ui/cli; bin: tapasui)
 ├── public/demo/             # Sample images used by previews
 ├── registry.json            # shadcn registry: every section and template
 ├── src/
