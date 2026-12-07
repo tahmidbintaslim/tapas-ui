@@ -44,14 +44,11 @@ export default function Cli() {
           A shortcut for the same thing: <C>tapasui</C> turns section names into these URLs and runs <C>shadcn add</C> for
           you. <C>--motion</C> picks the motion versions, and any other flag goes straight to shadcn.
         </P>
+        <CopyCommand command="npx @tapas-ui/cli add hero-waitlist pricing-table" />
+        <CopyCommand command="npx @tapas-ui/cli list" />
         <P>
-          <strong>Not on npm yet.</strong> Until the first release, <C>npx tapasui</C> will not work: use the{" "}
-          <C>shadcn add</C> commands above, or clone the repo and run its CLI from inside your project:
-        </P>
-        <CopyCommand command="node ../tapas-ui/packages/tapasui/bin.mjs add hero-waitlist pricing-table" />
-        <CopyCommand command="node ../tapas-ui/packages/tapasui/bin.mjs list" />
-        <P>
-          Source: <A href="https://github.com/tahmidbintaslim/tapas-ui/tree/main/packages/tapasui">packages/tapasui</A>.
+          <A href="https://www.npmjs.com/package/@tapas-ui/cli">@tapas-ui/cli on npm</A> (published with provenance) ·
+          source in <A href="https://github.com/tahmidbintaslim/tapas-ui/tree/main/packages/tapasui">packages/tapasui</A>.
         </P>
       </section>
       <section aria-labelledby="namespace" className="space-y-4">
