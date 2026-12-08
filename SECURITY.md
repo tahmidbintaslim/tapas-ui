@@ -12,6 +12,7 @@ section), and the steps to reproduce it. You will get a reply on the advisory.
 
 ## Scope
 
+- The npm CLI [`@tapas-ui/cli`](https://www.npmjs.com/package/@tapas-ui/cli) (`packages/tapasui`).
 - The sections and templates installed from the registry (`registry.json`, `src/components/**`).
 - The site at https://tapasui.tahmid.space, including the demo sites' waitlist routes
   (`src/app/examples/**/api/waitlist`).
@@ -22,4 +23,4 @@ them up.
 
 ## Supported versions
 
-Tapas UI is not versioned or published to npm. Only the current `main` branch is supported.
+Security fixes land on `main`. For the npm CLI, use the latest published version of `@tapas-ui/cli`.

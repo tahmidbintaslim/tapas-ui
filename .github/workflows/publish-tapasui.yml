@@ -41,7 +41,7 @@ jobs:
             echo "Tag $GITHUB_REF_NAME does not match package version $VERSION"; exit 1
           fi
           # Already on npm: skip publishing, still make sure the release exists.
-          if npm view "tapasui@$VERSION" version >/dev/null 2>&1; then echo "published=true" >> "$GITHUB_OUTPUT"; fi
+          if npm view "$(node -p 'require("./package.json").name')@$VERSION" version >/dev/null 2>&1; then echo "published=true" >> "$GITHUB_OUTPUT"; fi
       - run: node bin.mjs --version
       - if: steps.v.outputs.published != 'true'
         run: npm publish --provenance --access public

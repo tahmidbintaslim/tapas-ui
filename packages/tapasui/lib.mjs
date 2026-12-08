@@ -14,7 +14,7 @@ export function parseArgs(argv) {
   if (!command || command === "help" || command === "--help" || command === "-h") return { command: "help" };
   if (command === "--version" || command === "-v") return { command: "version" };
   if (command === "list") return { command: "list", json: rest.includes("--json") };
-  if (command !== "add") throw new Error(`Unknown command "${command}". Run "npx tapasui help".`);
+  if (command !== "add") throw new Error(`Unknown command "${command}". Run "npx @tapas-ui/cli help".`);
 
   const names = [];
   const passthrough = [];
@@ -27,9 +27,9 @@ export function parseArgs(argv) {
       // Flags shadcn reads a value for.
       if (["--cwd", "-c", "--path", "-p"].includes(arg) && rest[i + 1] !== undefined) passthrough.push(rest[++i]);
     } else if (SLUG.test(arg)) names.push(arg);
-    else throw new Error(`Not a section name: "${arg}". Names look like "hero-waitlist"; run "npx tapasui list".`);
+    else throw new Error(`Not a section name: "${arg}". Names look like "hero-waitlist"; run "npx @tapas-ui/cli list".`);
   }
-  if (names.length === 0) throw new Error('Name at least one section, e.g. "npx tapasui add hero-waitlist".');
+  if (names.length === 0) throw new Error('Name at least one section, e.g. "npx @tapas-ui/cli add hero-waitlist".');
   return { command: "add", names, motion, passthrough };
 }
 
@@ -52,15 +52,15 @@ export function formatList(items) {
     .join("\n");
 }
 
-export const HELP = `tapasui: add Tapas UI sections to your shadcn/ui project.
+export const HELP = `@tapas-ui/cli: add Tapas UI sections to your shadcn/ui project.
 
 Usage
-  npx tapasui add <section...> [--motion] [shadcn flags]
-  npx tapasui list [--json]
+  npx @tapas-ui/cli add <section...> [--motion] [shadcn flags]
+  npx @tapas-ui/cli list [--json]
 
 Examples
-  npx tapasui add hero-waitlist pricing-table
-  npx tapasui add faq --motion -y
+  npx @tapas-ui/cli add hero-waitlist pricing-table
+  npx @tapas-ui/cli add faq --motion -y
 
 Sections and live previews: ${REGISTRY}/docs/sections
 It runs "npx ${SHADCN_CLI} add ${REGISTRY}/r/<section>.json", so the code lands
