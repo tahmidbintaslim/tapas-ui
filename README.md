@@ -11,6 +11,7 @@ accessible and uses your theme.
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Website](https://img.shields.io/badge/site-tapasui.tahmid.space-f5a524)](https://tapasui.tahmid.space)
 [![Storybook](https://img.shields.io/badge/Storybook-live-ff4785?logo=storybook&logoColor=white)](https://tapasui.tahmid.space/storybook)
+[![Chromatic](https://img.shields.io/badge/Chromatic-main-fc521f?logo=chromatic&logoColor=white)](https://main--6ae99ca63f1c63e2827218f8.chromatic.com)
 ![Next.js 15.5](https://img.shields.io/badge/Next.js-15.5-black?logo=next.js)
 ![TypeScript 5](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
 
@@ -163,9 +164,10 @@ Every section has stories with light and dark themes, at
   `http://localhost:6006/mcp` (`@storybook/addon-mcp`). It lists components,
   their docs and stories for AI agents; `.mcp.json` registers it for Claude Code.
 - **Chromatic:** `.github/workflows/chromatic.yml` publishes Storybook to
-  Chromatic on every push and pull request once a `CHROMATIC_PROJECT_TOKEN`
-  repository secret exists, giving a hosted Storybook per branch and visual
-  review. Without the secret the job skips.
+  Chromatic on every push and pull request for visual review. The `main`
+  Storybook stays at https://main--6ae99ca63f1c63e2827218f8.chromatic.com, and
+  its MCP server (`/mcp` on the same host) is registered in `.mcp.json` as
+  `storybook-chromatic`, so agents get component docs without a local Storybook.
 
 ## Heroes
 
