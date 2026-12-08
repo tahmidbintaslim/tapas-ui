@@ -3,8 +3,9 @@
 ## Storybook MCP first
 
 `pnpm storybook` serves a Storybook MCP server at `http://localhost:6006/mcp`
-(`@storybook/addon-mcp`); `.mcp.json` registers it for Claude Code. With
-Storybook running:
+(`@storybook/addon-mcp`); `.mcp.json` registers it for Claude Code. Without a
+local Storybook, `storybook-chromatic` in `.mcp.json` serves the same tools for
+`main` from Chromatic. With Storybook running:
 
 - Before creating or editing a component or story, call
   `get-storybook-story-instructions` and follow it.
