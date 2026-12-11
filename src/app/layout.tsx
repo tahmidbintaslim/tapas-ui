@@ -69,6 +69,12 @@ export default function RootLayout({
           <Toaster />
           <MenuCloser />
         </ThemeProvider>
+        {/* Cloudflare Web Analytics: cookie-free page views and Core Web Vitals. The token is public. */}
+        <script
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "88fbefe78b554575ba331e10098a582e"}'
+        />
       </body>
     </html>
   );
