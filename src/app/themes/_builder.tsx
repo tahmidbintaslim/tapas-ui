@@ -19,6 +19,7 @@ export function ThemeBuilder({ children }: { children: React.ReactNode }) {
   // A shared link restores its theme. Read after mount so the static page and hydration agree.
   React.useEffect(() => {
     const shared = decodeTheme(window.location.search.slice(1));
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the URL is only readable after hydration
     if (shared) setInput(shared);
   }, []);
 

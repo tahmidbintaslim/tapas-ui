@@ -18,6 +18,7 @@ function useTyped(text: string, run: boolean, ms = 30) {
   const [count, setCount] = React.useState(0);
   React.useEffect(() => {
     if (!run) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- restart typing when the text or trigger changes
     setCount(0);
     const id = window.setInterval(() => {
       setCount((c) => {

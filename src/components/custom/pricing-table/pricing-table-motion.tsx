@@ -46,6 +46,7 @@ export function PricingTableMotion(props: PricingTableProps) {
   // The plain radios work before JavaScript loads. On the render that swaps
   // in the motion version, the plain markup is still on screen: carry over
   // whichever period the visitor already picked.
+  /* eslint-disable react-hooks/refs -- must read the plain radios before this render replaces them */
   if (animate && !synced.current) {
     synced.current = true;
     const picked = wrap.current?.querySelector<HTMLInputElement>(
@@ -53,6 +54,7 @@ export function PricingTableMotion(props: PricingTableProps) {
     )?.value;
     if (picked === "yearly" && period !== "yearly") setPeriod("yearly");
   }
+  /* eslint-enable react-hooks/refs */
 
   if (!animate || plans.length === 0)
     return (
