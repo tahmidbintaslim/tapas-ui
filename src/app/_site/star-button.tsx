@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { Github } from "lucide-react";
+import { Star } from "lucide-react";
 import React from "react";
 import { useReducedMotionPref } from "./use-reduced-motion";
 import { GITHUB_URL } from "./links";
@@ -26,7 +26,7 @@ export function StarButton({
   return (
     <Button asChild variant={variant} size={size} className={className}>
       <a href={GITHUB_URL}>
-        <Github aria-hidden="true" />
+        <Star aria-hidden="true" />
         Star on GitHub
         {count !== null && (
           <span
