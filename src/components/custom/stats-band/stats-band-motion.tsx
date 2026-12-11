@@ -19,6 +19,7 @@ function CountUp({ stat, on }: { stat: Stat; on: boolean }) {
   // Latest stat for formatting; the effect keys on its contents, so a parent
   // re-rendering with an equal but fresh object doesn't restart the count.
   const latest = React.useRef(stat);
+  // eslint-disable-next-line react-hooks/refs -- latest value for the running animation, not used to render
   latest.current = stat;
   const key = formatStat(stat);
   const onScreenAtLoad = React.useRef<boolean | null>(null);

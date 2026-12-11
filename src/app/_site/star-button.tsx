@@ -21,8 +21,8 @@ export function StarButton({
 }) {
   const reduced = useReducedMotionPref();
   // The first count renders as-is (server and hydration match); a new count pops in.
-  const firstCount = React.useRef(count);
-  const pop = !reduced && count !== firstCount.current;
+  const [firstCount] = React.useState(count);
+  const pop = !reduced && count !== firstCount;
   return (
     <Button asChild variant={variant} size={size} className={className}>
       <a href={GITHUB_URL}>
