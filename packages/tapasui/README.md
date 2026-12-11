@@ -11,7 +11,7 @@ npx @tapas-ui/cli add faq --motion
 npx @tapas-ui/cli list
 ```
 
-`add` runs `npx shadcn@latest add https://tapasui.tahmid.space/r/<section>.json`
+`add` runs `npx shadcn@4.24.1 add https://tapasui.tahmid.space/r/<section>.json`
 for each section, so the code lands in your repo as files you own and the
 shadcn CLI installs what they need. Any other flag (`-y`, `--cwd`,
 `--overwrite`) goes straight to shadcn.
@@ -26,6 +26,6 @@ Previews, props and accessibility notes for every section:
 [tapasui.tahmid.space/docs/sections](https://tapasui.tahmid.space/docs/sections).
 Pick colors with the [theme builder](https://tapasui.tahmid.space/themes).
 
-Needs Node.js 18 or later and a project already set up with shadcn/ui.
+Needs Node.js 22 or later and a project already set up with shadcn/ui.
 
 MIT licensed.

@@ -15,5 +15,5 @@
   "type": "module",
   "bin": { "tapasui": "bin.mjs" },
   "files": ["bin.mjs", "lib.mjs", "LICENSE"],
-  "engines": { "node": ">=18" }
+  "engines": { "node": ">=22" }
 }

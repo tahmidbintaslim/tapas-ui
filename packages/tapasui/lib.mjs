@@ -1,6 +1,7 @@
 // Pure helpers for the tapasui CLI, kept apart from bin.mjs so they can be tested.
 
 export const REGISTRY = "https://tapasui.tahmid.space";
+export const SHADCN_CLI = "shadcn@4.24.1";
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -35,7 +36,7 @@ export function parseArgs(argv) {
 /** Arguments for `npx`, so the real install is done by the shadcn CLI. */
 export function shadcnArgs({ names, motion, passthrough }) {
   const urls = names.map((n) => `${REGISTRY}/r/${motion && !n.endsWith("-motion") ? `${n}-motion` : n}.json`);
-  return ["shadcn@latest", "add", ...urls, ...passthrough];
+  return [SHADCN_CLI, "add", ...urls, ...passthrough];
 }
 
 // Registry items other sections install for themselves; not useful to add on their own.
@@ -62,5 +63,5 @@ Examples
   npx @tapas-ui/cli add faq --motion -y
 
 Sections and live previews: ${REGISTRY}/docs/sections
-It runs "npx shadcn@latest add ${REGISTRY}/r/<section>.json", so the code lands
+It runs "npx ${SHADCN_CLI} add ${REGISTRY}/r/<section>.json", so the code lands
 in your repo as files you own.`;
