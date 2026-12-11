@@ -8,15 +8,16 @@ builder, MIT licensed. Do not add user counts, stars or benchmarks we do not hav
 · theme builder https://tapasui.tahmid.space/themes · sections https://tapasui.tahmid.space/docs/sections
 
 **Install line (works today):**
-`npx shadcn@latest add https://tapasui.tahmid.space/r/hero-waitlist.json`
-Once `@tapas-ui/cli` is on npm: `npx @tapas-ui/cli add hero-waitlist pricing-table`.
+`npx @tapas-ui/cli add hero-waitlist pricing-table` (npm, Node 22+), or with the
+shadcn CLI directly: `npx shadcn@latest add https://tapasui.tahmid.space/r/hero-waitlist.json`.
 
 ---
 
 ## Before you post (checklist)
 
-- [ ] `@tapas-ui/cli` published and `npx @tapas-ui/cli list` works (or drop the CLI line from posts)
-- [ ] GitHub About box: description, website, topics (needs the PAT fix)
+- [x] `@tapas-ui/cli` published and `npx @tapas-ui/cli list` works
+- [x] GitHub About box: description, website, topics
+- [ ] Product Hunt launch 1347435 (already submitted): add first comment, open source flag, GitHub link, then pick a day
 - [ ] Chromatic baselines accepted
 - [ ] Quick look on a real iPhone
 - [ ] Pick one launch day; post Product Hunt at 00:01 PT, Show HN in the US morning, the rest the same day
