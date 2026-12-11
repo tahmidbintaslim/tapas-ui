@@ -12,4 +12,7 @@ overrides:
   # Storybook dev server (dev only): high, fixed in 7.4.6
   "webpack-dev-middleware@<7.4.6": ">=7.4.6 <8"
   # ESLint plugins (dev only): moderate, fixed in 11.0.1
-  "minimatch@>=7.0.0 <11.0.1": ">=11.0.1 <12"
+  # ESLint plugins (dev only): fixed in 11.0.10
+  "minimatch@>=7.0.0 <11.0.10": ">=11.0.10 <12"
+  # Build tooling (dev only): critical, fixed in 7.1.1
+  "cross-spawn": ">=7.1.1 <8"
