@@ -90,7 +90,7 @@ function showcaseSteps() {
       media: (
         <DeviceFrameMotion url="yourproduct.com">
           <div className="theme-demo light bg-background text-foreground">
-            <HeroWaitlist eyebrow="Private beta" title="Be first in line" description="One email when we launch. Sample copy." action="#" className="py-12" />
+            <HeroWaitlist titleAs="h2" eyebrow="Private beta" title="Be first in line" description="One email when we launch. Sample copy." action="#" className="py-12" />
           </div>
         </DeviceFrameMotion>
       ),

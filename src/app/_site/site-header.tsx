@@ -45,7 +45,7 @@ export async function SiteHeader({
           <BrandMark />
           Tapas UI
         </Link>
-        <nav aria-label="Main" className="hidden md:block">
+        <nav aria-label="Site" className="hidden md:block">
           <ul className="flex items-center gap-6 text-sm font-medium text-muted-foreground">
             {NAV.map((item) => (
               <li key={item.label} className={item.wide ? "hidden xl:list-item" : undefined}>
@@ -73,7 +73,7 @@ export async function SiteHeader({
               <Menu aria-hidden="true" className="size-5" />
               <span className="sr-only">Menu</span>
             </summary>
-            <nav aria-label="Main" className="absolute right-0 z-50 mt-2 w-56 rounded-lg border bg-background p-2 shadow-lg">
+            <nav aria-label="Site" className="absolute right-0 z-50 mt-2 w-56 rounded-lg border bg-background p-2 shadow-lg">
               <ul className="text-[15px] font-medium">
                 {NAV.map((item) => (
                   <li key={item.label}>
