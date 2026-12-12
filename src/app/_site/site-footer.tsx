@@ -60,7 +60,7 @@ export async function SiteFooter() {
           </p>
           <StarButton count={stars} />
         </div>
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-10 sm:gap-x-16 lg:grid-cols-4 lg:gap-12">
+        <nav aria-label="Site footer" className="grid grid-cols-2 gap-10 sm:gap-x-16 lg:grid-cols-4 lg:gap-12">
           {COLUMNS.map((column) => (
             <div key={column.title} className="space-y-3">
               <h2 className="text-[13px] font-semibold">{column.title}</h2>

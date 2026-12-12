@@ -11,7 +11,7 @@ export function TemplateBar({ template, motion }: { template: TemplateMeta; moti
   const base = `/templates/${template.slug}`;
   const tab = "rounded-md px-3 py-1 text-xs font-medium transition-colors";
   return (
-    <div className="border-b bg-background">
+    <section aria-label="Template demo" className="border-b bg-background">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-2 text-sm sm:px-6">
         <Link href="/templates" className="[@media(pointer:coarse)]:inline-block [@media(pointer:coarse)]:py-1.5 text-muted-foreground hover:text-foreground">
           ← Templates
@@ -29,6 +29,6 @@ export function TemplateBar({ template, motion }: { template: TemplateMeta; moti
           <CopyCommand className="py-1.5" command={installCommand(motion ? `${template.registry}-motion` : template.registry)} />
         </div>
       </div>
-    </div>
+    </section>
   );
 }
