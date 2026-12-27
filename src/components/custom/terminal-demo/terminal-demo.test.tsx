@@ -1,6 +1,6 @@
 import { act, render, screen } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { animatedElements, mockReducedMotion, textOf } from "@/test/motion";
 import { TerminalDemo, type TerminalLine } from "./terminal-demo";
 import { TerminalDemoMotion, nextStep } from "./terminal-demo-motion";
@@ -11,13 +11,13 @@ const lines: TerminalLine[] = [
   { kind: "command", text: "pwd" },
 ];
 
-/** An IntersectionObserver that reports everything as on screen straight away. */
+/** An IntersectionObserver that reports everything as on screen, after observe() returns as a real one does. */
 function seeEverything() {
   const Real = window.IntersectionObserver;
   class IO {
     constructor(private cb: IntersectionObserverCallback) {}
     observe(el: Element) {
-      this.cb([{ isIntersecting: true, target: el, intersectionRatio: 1 } as IntersectionObserverEntry], this as unknown as IntersectionObserver);
+      queueMicrotask(() => this.cb([{ isIntersecting: true, target: el, intersectionRatio: 1 } as IntersectionObserverEntry], this as unknown as IntersectionObserver));
     }
     unobserve() {}
     disconnect() {}
@@ -28,6 +28,10 @@ function seeEverything() {
   };
 }
 
+// motion shares one observer per settings for the whole file, so the stand-in is in place before the first render.
+let restoreObserver: () => void;
+beforeAll(() => void (restoreObserver = seeEverything()));
+afterAll(() => restoreObserver());
 afterEach(() => vi.useRealTimers());
 
 /** Runs fake time in small steps so each typing step's effect schedules the next. */
@@ -71,10 +75,10 @@ describe("TerminalDemoMotion", () => {
     expect(textOf(html)).toContain("a.txt");
     expect(html).not.toMatch(/opacity-0|opacity:\s*0[;"]/);
   });
-  it("keeps the whole transcript in the page while typing, pauses and replays", () => {
-    const restore = seeEverything();
+  it("keeps the whole transcript in the page while typing, pauses and replays", async () => {
     vi.useFakeTimers();
     const { container } = render(<TerminalDemoMotion lines={lines} />);
+    await act(async () => {});
     const pre = container.querySelector("pre")!;
     const hidden = () => container.querySelectorAll('[data-kind].opacity-0').length;
     expect(pre.textContent).toContain("a.txt");
@@ -93,6 +97,5 @@ describe("TerminalDemoMotion", () => {
 
     act(() => screen.getByRole("button", { name: "Replay" }).click());
     expect(hidden()).toBe(2);
-    restore();
   });
 });
