@@ -76,7 +76,7 @@ export function Contact({
           </label>
           <textarea id={`${id}-message`} name="message" required rows={5} className={field} />
         </div>
-        <Button type="submit" className="w-full sm:w-auto">
+        <Button type="submit" className="h-11 w-full px-6 sm:w-auto">
           {submitLabel}
         </Button>
       </form>

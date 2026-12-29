@@ -88,7 +88,7 @@ const ORDER = [
 ];
 
 /** Registry items that support other items and aren't sections themselves. */
-const HELPERS = ["motion-lift"];
+const HELPERS = ["motion-lift", "waitlist-api"];
 
 const names = new Set(registry.items.map((item) => item.name));
 const kindOf = (name: string): SectionKind =>

@@ -107,9 +107,9 @@ export function HeroWaitlistMotion({
                 autoComplete="email"
                 placeholder="you@example.com"
                 disabled={status === "sending"}
-                className="placeholder:text-muted-foreground h-11 min-w-0 rounded-md border bg-background px-3 text-base shadow-xs sm:h-10 sm:flex-1 sm:text-sm outline-none transition-shadow focus-visible:border-ring focus-visible:shadow-[0_0_0_4px_color-mix(in_oklch,var(--primary)_25%,transparent)]"
+                className="placeholder:text-muted-foreground h-11 min-w-0 rounded-md border bg-background px-3 text-base shadow-xs sm:flex-1 sm:text-sm outline-none transition-shadow focus-visible:border-ring focus-visible:shadow-[0_0_0_4px_color-mix(in_oklch,var(--primary)_25%,transparent)]"
               />
-              <Button type="submit" size="lg" disabled={status === "sending"} asChild={false}>
+              <Button type="submit" size="lg" disabled={status === "sending"} className="h-11 px-6">
                 <motion.span layout={animate} className="inline-block">
                   {status === "sending" ? "Sending…" : buttonLabel}
                 </motion.span>

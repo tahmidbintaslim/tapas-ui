@@ -35,8 +35,9 @@ const FAQ: { id: string; q: string; a: React.ReactNode }[] = [
     q: "Does it only work with Next.js?",
     a: (
       <P>
-        The docs and examples use the Next.js App Router, but the sections are React components. Only the blog card imports
-        from Next.js (<C>next/image</C>); the rest work in any React 19 app set up with shadcn/ui and Tailwind CSS v4.
+        The docs and examples use the Next.js App Router, but the sections are React components. They work in
+        any React 19 app set up with shadcn/ui and Tailwind CSS v4. Only the waitlist route and its status message are
+        written for Next.js.
       </P>
     ),
   },

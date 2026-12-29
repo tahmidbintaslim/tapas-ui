@@ -49,12 +49,12 @@ describe("BlogCard", () => {
     expect(screen.queryAllByRole("button")).toHaveLength(0);
   });
 
-  it("renders the cover image as decorative with a sizes hint", () => {
+  it("renders the cover image as decorative and lazy", () => {
     const { container } = render(
       <BlogCard {...post} image="/demo/blog-cover.webp" />,
     );
     const img = container.querySelector("img");
     expect(img?.getAttribute("alt")).toBe("");
-    expect(img?.getAttribute("sizes")).toBe("(min-width: 768px) 50vw, 100vw");
+    expect(img?.getAttribute("loading")).toBe("lazy");
   });
 });

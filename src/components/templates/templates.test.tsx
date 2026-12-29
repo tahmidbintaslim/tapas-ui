@@ -72,7 +72,7 @@ describe("motion flag swaps in motion sections", () => {
   it("waitlist motion adds a labelled sample countdown and keeps the form", () => {
     const { unmount } = render(<WaitlistTemplateMotion />);
     expect(screen.getByText("Sample launch date")).toBeTruthy();
-    expect(screen.getByRole("textbox", { name: "Email address" }).closest("form")?.getAttribute("action")).toBe("#join");
+    expect(screen.getByRole("textbox", { name: "Email address" }).closest("form")?.getAttribute("action")).toBe("/api/waitlist");
     unmount();
     render(<WaitlistTemplate />);
     expect(screen.queryByText("Sample launch date")).toBeNull();

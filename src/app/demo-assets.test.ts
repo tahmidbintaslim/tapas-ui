@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 // The live demo once pointed images at /api/placeholder/..., a route that never
 // existed, so both images were broken in production. Every local image path the
 // demo pages pass to a card must be a real file in public/.
-const appDir = join(process.cwd(), "src", "app");
+const sourceDirs = ["app", "examples"].map((dir) => join(process.cwd(), "src", dir));
 const publicDir = join(process.cwd(), "public");
 const imageProp = /\b(?:src|image|avatar|authorAvatar)=\{?["'](\/[^"']*)["']/g;
 
@@ -19,7 +19,7 @@ function sourceFiles(dir: string): string[] {
   });
 }
 
-const references = sourceFiles(appDir).flatMap((file) =>
+const references = sourceDirs.flatMap(sourceFiles).flatMap((file) =>
   [...readFileSync(file, "utf8").matchAll(imageProp)].map((match) => ({
     file: relative(process.cwd(), file),
     path: match[1],
@@ -27,7 +27,7 @@ const references = sourceFiles(appDir).flatMap((file) =>
 );
 
 describe("demo image paths", () => {
-  it("finds the sample images the home page uses", () => {
+  it("finds the sample images the previews use", () => {
     expect(references.map((ref) => ref.path)).toEqual(
       expect.arrayContaining(["/demo/avatar.webp", "/demo/blog-cover.webp"]),
     );

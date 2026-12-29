@@ -137,7 +137,7 @@ function countTarget(value: string | number) {
 function getTrend(change: number | undefined) {
     if (change === undefined || Number.isNaN(change)) return null;
     if (change > 0) {
-        return { direction: "up", label: "Up", Icon: TrendingUp, colorClass: "text-success" } as const;
+        return { direction: "up", label: "Up", Icon: TrendingUp, colorClass: "text-primary" } as const;
     }
     if (change < 0) {
         return { direction: "down", label: "Down", Icon: TrendingDown, colorClass: "text-destructive" } as const;

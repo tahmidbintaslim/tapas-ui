@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { ArrowRight, Calendar, Clock, Heart, User } from "lucide-react";
-import Image from "next/image";
 import React from "react";
 
 export interface BlogCardProps extends Omit<React.ComponentProps<"article">, "title" | "onClick" | "children"> {
@@ -139,13 +138,12 @@ export const BlogCard = React.memo<BlogCardProps>(({
                 variant === "horizontal" ? "w-48 h-full" : "w-full h-48"
             )}>
                 {/* Decorative: the title next to it already names the post */}
-                <Image
+                {/* eslint-disable-next-line @next/next/no-img-element -- plain img keeps the section framework-agnostic */}
+                <img
                     src={image}
                     alt=""
-                    fill
-                    // Without sizes, next/image assumes 100vw and fetches a full-screen-width file
-                    sizes={variant === "horizontal" ? "192px" : "(min-width: 768px) 50vw, 100vw"}
-                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                    loading="lazy"
+                    className="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
                 {category && (
                     <Badge
@@ -183,12 +181,14 @@ export const BlogCard = React.memo<BlogCardProps>(({
                 <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-3">
                         {authorAvatar ? (
-                            <Image
+                            // eslint-disable-next-line @next/next/no-img-element -- plain img keeps the section framework-agnostic
+                            <img
                                 src={authorAvatar}
                                 alt=""
                                 width={32}
                                 height={32}
-                                className="rounded-full object-cover"
+                                loading="lazy"
+                                className="size-8 rounded-full object-cover"
                             />
                         ) : (
                             <div aria-hidden="true" className="w-8 h-8 rounded-full bg-gradient-to-br from-primary/20 to-primary/40 flex items-center justify-center">

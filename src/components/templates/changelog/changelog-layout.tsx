@@ -1,4 +1,5 @@
 import type * as React from "react";
+import { WaitlistStatus } from "@/components/custom/waitlist-status/waitlist-status";
 import type { BlogGrid } from "@/components/custom/blog-grid/blog-grid";
 import type { Changelog } from "@/components/custom/changelog/changelog";
 import type { Footer } from "@/components/custom/footer/footer";
@@ -31,6 +32,7 @@ export function ChangelogLayout({ c, ui }: { c: ChangelogContent; ui: ChangelogU
         <Newsletter id="subscribe" {...c.newsletter} />
       </main>
       <Footer brand={c.brand.name} {...c.footer} />
+      <WaitlistStatus />
     </>
   );
 }

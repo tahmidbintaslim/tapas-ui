@@ -21,14 +21,14 @@ export function CtaBanner({
   return (
     <section
       className={cn(
-        "flex flex-col items-center gap-4 rounded-xl bg-primary px-6 py-12 text-center text-primary-foreground",
+        "mx-auto my-16 flex w-[calc(100%-2rem)] max-w-6xl flex-col items-center gap-4 rounded-2xl bg-primary px-6 py-16 text-center text-primary-foreground",
         className,
       )}
       {...props}
     >
-      <h2 className="text-3xl font-bold">{title}</h2>
+      <h2 className="text-3xl font-bold tracking-tight text-balance sm:text-4xl">{title}</h2>
       {description && <p className="max-w-xl opacity-90">{description}</p>}
-      <Button asChild variant="secondary" size="lg">
+      <Button asChild variant="secondary" size="lg" className="h-11 px-6">
         <a href={actionHref}>{actionLabel}</a>
       </Button>
     </section>

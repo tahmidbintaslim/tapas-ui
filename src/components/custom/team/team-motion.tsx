@@ -21,7 +21,7 @@ export function TeamMotion({ title, description, people, className, ...props }: 
       {title && <h2 className="text-center text-3xl font-bold tracking-tight text-balance">{title}</h2>}
       {description && <p className="mx-auto mt-3 max-w-2xl text-center text-pretty text-muted-foreground">{description}</p>}
       {people.length > 0 && (
-        <ul className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className={cn("mt-12 grid gap-8", people.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2", people.length > 3 && "lg:grid-cols-4")}>
           {people.map((p, i) => (
             <motion.li
               key={p.name}

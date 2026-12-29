@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs";
-import { samplePosts } from "@/app/docs/_content-sections";
+import { samplePosts } from "@/test/samples";
 import { BlogGrid } from "./blog-grid";
 
 const meta = {

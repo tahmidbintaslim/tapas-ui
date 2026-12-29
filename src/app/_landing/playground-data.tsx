@@ -181,7 +181,7 @@ export function usageCode({ slug, variant, density }: PlaygroundState): string {
   const from =
     variant === "motion"
       ? `@/components/custom/${entry.slug}/${entry.slug}-motion`
-      : `@/components/custom/${entry.slug}`;
+      : `@/components/custom/${entry.slug}/${entry.slug}`;
   const lines = [
     `className="${densityClass(density)}"`,
     ...entry.propLines,

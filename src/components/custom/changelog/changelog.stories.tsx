@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs";
-import { sampleChangelog } from "@/app/docs/_content-sections";
+import { sampleChangelog } from "@/test/samples";
 import { Changelog } from "./changelog";
 import { ChangelogMotion } from "./changelog-motion";
 

@@ -18,11 +18,11 @@ export function CtaSplitCopy({ title, description, primaryAction, secondaryActio
       <h2 className="text-3xl font-bold tracking-tight text-balance">{title}</h2>
       {description && <p className="mt-3 text-pretty text-muted-foreground">{description}</p>}
       <div className="mt-6 flex flex-wrap gap-3">
-        <Button asChild size="lg">
+        <Button asChild size="lg" className="h-11 px-6">
           <a href={primaryAction.href}>{primaryAction.label}</a>
         </Button>
         {secondaryAction && (
-          <Button asChild size="lg" variant="outline">
+          <Button asChild size="lg" variant="outline" className="h-11 px-6">
             <a href={secondaryAction.href}>{secondaryAction.label}</a>
           </Button>
         )}

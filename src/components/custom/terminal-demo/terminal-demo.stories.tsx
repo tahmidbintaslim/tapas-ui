@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs";
-import { sampleTerminal } from "@/app/docs/_content-story";
+import { sampleTerminal } from "@/test/samples";
 import { TerminalDemo } from "./terminal-demo";
 import { TerminalDemoMotion } from "./terminal-demo-motion";
 

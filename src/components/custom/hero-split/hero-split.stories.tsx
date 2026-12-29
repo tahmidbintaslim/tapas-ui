@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs";
-import { DemoScreen } from "@/app/docs/_content-heroes";
+import { DemoScreen } from "@/test/samples";
 import { HeroSplit } from "./hero-split";
 import { HeroSplitMotion } from "./hero-split-motion";
 

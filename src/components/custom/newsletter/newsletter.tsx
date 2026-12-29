@@ -16,7 +16,7 @@ export interface NewsletterProps extends Omit<React.ComponentProps<"section">, "
 }
 
 export const inputClass =
-  "h-11 min-w-0 rounded-md border bg-background px-3 text-base shadow-xs sm:h-10 sm:flex-1 sm:text-sm outline-none transition-shadow focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50";
+  "h-11 min-w-0 rounded-md border bg-background px-3 text-base shadow-xs sm:flex-1 sm:text-sm outline-none transition-shadow focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50";
 
 /** Hidden field that bots fill and people never see. */
 export function Honeypot({ name }: { name?: string }) {
@@ -46,7 +46,7 @@ export function Newsletter({
 }: NewsletterProps) {
   const id = React.useId();
   return (
-    <section className={cn("mx-auto max-w-5xl px-4 py-16", className)} {...props}>
+    <section className={cn("mx-auto max-w-6xl px-4 py-16", className)} {...props}>
       <div className="flex flex-col gap-6 rounded-2xl border bg-card p-8 sm:p-10 md:flex-row md:items-center md:justify-between">
         <div className="max-w-md">
           <h2 className="text-2xl font-bold tracking-tight">{title}</h2>
@@ -58,7 +58,7 @@ export function Newsletter({
               {inputLabel}
             </label>
             <input id={id} name="email" type="email" required autoComplete="email" placeholder="you@example.com" className={inputClass} />
-            <Button type="submit">{buttonLabel}</Button>
+            <Button type="submit" className="h-11 px-6">{buttonLabel}</Button>
             <Honeypot name={honeypotName} />
           </form>
           {note && <p className="mt-2 text-xs text-muted-foreground">{note}</p>}

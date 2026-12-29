@@ -57,7 +57,7 @@ export function StatsBandMotion(props: StatsBandProps) {
       {title && <h2 className="text-center text-3xl font-bold tracking-tight text-balance">{title}</h2>}
       {description && <p className="mx-auto mt-3 max-w-2xl text-center text-pretty text-muted-foreground">{description}</p>}
       {stats.length > 0 && (
-        <dl className={cn("mt-10 grid gap-8 text-center sm:grid-cols-2", stats.length > 2 && "lg:grid-cols-4")}>
+        <dl className={cn("mt-10 grid gap-8 text-center", stats.length === 3 ? "sm:grid-cols-3" : "grid-cols-2", stats.length > 3 && "lg:grid-cols-4")}>
           {stats.map((stat) => (
             <div key={stat.label} className="flex flex-col-reverse gap-1">
               <dt className="text-sm text-muted-foreground">{stat.label}</dt>

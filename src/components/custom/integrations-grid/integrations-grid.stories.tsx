@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs";
-import { sampleIntegrations } from "@/app/docs/_content-sections";
+import { sampleIntegrations } from "@/test/samples";
 import { IntegrationsGrid } from "./integrations-grid";
 import { IntegrationsGridMotion } from "./integrations-grid-motion";
 

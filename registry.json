@@ -110,7 +110,7 @@
       "name": "testimonial-card",
       "type": "registry:component",
       "title": "Testimonial card",
-      "description": "A quote with author, role, company, optional avatar and a star rating. Uses next/image.",
+      "description": "A quote with author, role, company, optional avatar and a star rating.",
       "dependencies": [
         "lucide-react"
       ],
@@ -180,7 +180,7 @@
       "name": "blog-card",
       "type": "registry:component",
       "title": "Blog card",
-      "description": "Title, excerpt, author, date, read time, category and cover image in three layouts. Uses next/image.",
+      "description": "Title, excerpt, author, date, read time, category and cover image in three layouts.",
       "dependencies": [
         "lucide-react"
       ],
@@ -2087,7 +2087,8 @@
         "https://tapas.tahmid.space/r/footer-simple.json",
         "https://tapas.tahmid.space/r/hero-waitlist.json",
         "https://tapas.tahmid.space/r/navbar-floating.json",
-        "https://tapas.tahmid.space/r/social-proof.json"
+        "https://tapas.tahmid.space/r/social-proof.json",
+        "https://tapas.tahmid.space/r/waitlist-api.json"
       ],
       "files": [
         {
@@ -2095,7 +2096,7 @@
           "type": "registry:component"
         },
         {
-          "path": "src/components/templates/product-shot.tsx",
+          "path": "src/components/templates/waitlist/note-shot.tsx",
           "type": "registry:component"
         },
         {
@@ -2273,7 +2274,8 @@
         "https://tapas.tahmid.space/r/footer.json",
         "https://tapas.tahmid.space/r/hero.json",
         "https://tapas.tahmid.space/r/navbar.json",
-        "https://tapas.tahmid.space/r/newsletter.json"
+        "https://tapas.tahmid.space/r/newsletter.json",
+        "https://tapas.tahmid.space/r/waitlist-api.json"
       ],
       "files": [
         {
@@ -2394,6 +2396,24 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "waitlist-api",
+      "type": "registry:block",
+      "title": "Waitlist route (helper)",
+      "description": "A Next.js route for the waitlist and newsletter forms: spam trap, validation, a Resend segment, and a status message for the visitor.",
+      "files": [
+        {
+          "path": "src/registry/waitlist-api/route.ts",
+          "type": "registry:file",
+          "target": "app/api/waitlist/route.ts"
+        },
+        {
+          "path": "src/components/custom/waitlist-status/waitlist-status.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Set RESEND_API_KEY and RESEND_SEGMENT_ID to store signups, then point your form's action at /api/waitlist."
     }
   ]
 }

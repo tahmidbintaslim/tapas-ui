@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs";
-import { samplePlans } from "@/app/docs/_content-sections";
+import { samplePlans } from "@/test/samples";
 import { PricingTable } from "./pricing-table";
 import { PricingTableMotion } from "./pricing-table-motion";
 

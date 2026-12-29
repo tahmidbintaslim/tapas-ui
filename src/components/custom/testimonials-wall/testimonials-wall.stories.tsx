@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs";
-import { sampleQuotes } from "@/app/docs/_content-sections";
+import { sampleQuotes } from "@/test/samples";
 import { TestimonialsWall } from "./testimonials-wall";
 import { TestimonialsWallMotion } from "./testimonials-wall-motion";
 
