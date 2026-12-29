@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs";
-import { sampleShowcase } from "@/app/docs/_content-story";
+import { sampleShowcase } from "@/test/samples";
 import { StickyShowcase } from "./sticky-showcase";
 import { StickyShowcaseMotion } from "./sticky-showcase-motion";
 

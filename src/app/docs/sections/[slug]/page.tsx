@@ -1,4 +1,5 @@
 import { pageMeta } from "@/app/_site/meta";
+import { WaitlistStatus } from "@/components/custom/waitlist-status/waitlist-status";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -7,6 +8,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { CopyCommand } from "../../../_site/copy-command";
 import { CopyButton } from "../../../_site/copy-button";
+import { exampleSource } from "../../../_site/examples";
 import { installCommand } from "../../../_site/links";
 import { aiPrompt, mcpPrompt } from "../../../_site/prompts";
 import { SECTIONS, getSection, groupColor, groupId } from "../../../_site/sections";
@@ -41,6 +43,9 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 function readSource(folder: string, file: string) {
   return readFileSync(join(process.cwd(), "src", "components", "custom", folder, `${file}.tsx`), "utf8");
 }
+
+/** The live preview is the example people copy, so the two can't drift apart. */
+const loadExample = async (name: string) => (await import(`@/examples/${name}`)).default as React.ComponentType;
 
 const TOC = [
   { id: "preview", label: "Preview" },
@@ -80,6 +85,10 @@ export default async function SectionPage({ params }: { params: Promise<Params> 
   const motion = section.motionSlug ? doc.motion : undefined;
   const source = readSource(slug, slug);
   const motionSource = motion && section.motionSlug ? readSource(slug, section.motionSlug) : undefined;
+  const Example = await loadExample(slug);
+  const example = exampleSource(slug);
+  const MotionExample = motion && section.motionSlug ? await loadExample(section.motionSlug) : undefined;
+  const motionExample = section.motionSlug && exampleSource(section.motionSlug);
   const previewClass = doc.narrow
     ? "theme-demo flex justify-center rounded-xl border bg-background px-4 py-12 sm:px-10 sm:py-16"
     : "theme-demo overflow-clip rounded-xl border bg-background";
@@ -119,14 +128,14 @@ export default async function SectionPage({ params }: { params: Promise<Params> 
               motion={motion && section.motionSlug && <CopyCommand command={installCommand(section.motionSlug)} className="bg-card shadow-xs" />}
             />
             <Variants
-              plain={<CopyActions code={source} prompt={aiPrompt({ slug, title: section.title, usage: doc.usage })} mcp={mcpPrompt(slug)} />}
+              plain={<CopyActions code={source} prompt={aiPrompt({ slug, title: section.title, usage: example })} mcp={mcpPrompt(slug)} />}
               motion={
                 motion &&
                 motionSource &&
                 section.motionSlug && (
                   <CopyActions
                     code={motionSource}
-                    prompt={aiPrompt({ slug: section.motionSlug, title: `${section.title} (motion)`, usage: motion.usage })}
+                    prompt={aiPrompt({ slug: section.motionSlug, title: `${section.title} (motion)`, usage: motionExample || undefined })}
                     mcp={mcpPrompt(section.motionSlug)}
                   />
                 )
@@ -166,8 +175,8 @@ export default async function SectionPage({ params }: { params: Promise<Params> 
             )}
             <TabsContent value="preview" className="mt-3">
               <Variants
-                plain={frame(<div className={previewClass}>{doc.preview}</div>)}
-                motion={motion && frame(<MotionPreview><div className={previewClass}>{motion.preview}</div></MotionPreview>)}
+                plain={frame(<div className={previewClass}><Example /></div>)}
+                motion={MotionExample && frame(<MotionPreview><div className={previewClass}><MotionExample /></div></MotionPreview>)}
               />
             </TabsContent>
             <TabsContent value="code" className="mt-3">
@@ -197,9 +206,10 @@ export default async function SectionPage({ params }: { params: Promise<Params> 
 
         <section aria-labelledby="usage" className="space-y-4">
           <H2 id="usage">Usage</H2>
+          <P>This is the whole preview above. Paste it in, then change the sample copy.</P>
           <Variants
-            plain={<CodeBlock code={`${doc.importLine}\n\n${doc.usage}`} />}
-            motion={motion && <CodeBlock code={`${motion.importLine}\n\n${motion.usage}`} />}
+            plain={<CodeBlock code={example} label={slug === "not-found" ? "app/not-found.tsx" : "app/page.tsx"} />}
+            motion={motionExample && <CodeBlock code={motionExample} label={slug === "not-found" ? "app/not-found.tsx" : "app/page.tsx"} />}
           />
         </section>
 
@@ -222,6 +232,7 @@ export default async function SectionPage({ params }: { params: Promise<Params> 
         </section>
       </article>
       <Toc items={TOC} />
+      <WaitlistStatus />
     </div>
   );
 }

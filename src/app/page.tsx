@@ -88,7 +88,7 @@ function showcaseSteps() {
       media: (
         <DeviceFrameMotion url="yourproduct.com">
           <div className="theme-demo light bg-background text-foreground">
-            <HeroWaitlist titleAs="h2" eyebrow="Private beta" title="Be first in line" description="One email when we launch. Sample copy." action="#" className="py-12" />
+            <HeroWaitlist titleAs="h2" eyebrow="Private beta" title="Be first in line" description="One email when we launch. Sample copy." action="/api/waitlist" className="py-12" />
           </div>
         </DeviceFrameMotion>
       ),
@@ -135,7 +135,7 @@ function playgroundSources() {
 function ThemedWaitlist({ vars, label }: { vars: Record<string, string>; label: string }) {
   return (
     <div className="theme-demo light bg-background text-foreground" style={vars as React.CSSProperties}>
-      <HeroWaitlist titleAs="h2" eyebrow={label} title="Be first in line" description="One email when we launch. Sample copy." action="#" className="py-14" />
+      <HeroWaitlist titleAs="h2" eyebrow={label} title="Be first in line" description="One email when we launch. Sample copy." action="/api/waitlist" className="py-14" />
     </div>
   );
 }

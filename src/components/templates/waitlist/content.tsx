@@ -6,8 +6,9 @@ export const waitlistContent = {
     eyebrow: "Private beta",
     title: "Notes that organize themselves",
     description: "Write anywhere. Nimbus files, links and summarizes it for you. Join the waitlist for early access.",
-    action: "#join",
-    note: "Sample form: it submits nowhere until you point action at your API.",
+    action: "/api/waitlist",
+    honeypotName: "website",
+    note: "One email at launch. No spam.",
   },
   countdown: {
     badge: "Sample launch date",

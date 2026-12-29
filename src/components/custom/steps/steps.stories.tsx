@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs";
-import { sampleSteps } from "@/app/docs/_content-sections";
+import { sampleSteps } from "@/test/samples";
 import { Steps } from "./steps";
 import { StepsMotion } from "./steps-motion";
 

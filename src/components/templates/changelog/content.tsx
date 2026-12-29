@@ -37,8 +37,9 @@ export const changelogContent = {
   newsletter: {
     title: "Get release notes by email",
     description: "One short email when something ships. No spam.",
-    action: "#subscribe",
-    note: "Sample form: it submits nowhere until you point action at your API.",
+    action: "/api/waitlist",
+    honeypotName: "website",
+    note: "Unsubscribe anytime.",
   },
   footer: {
     note: "© Driftwood. Made-up product for this template.",

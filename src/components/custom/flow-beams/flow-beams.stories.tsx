@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs";
-import { sampleFlow } from "@/app/docs/_content-story";
+import { sampleFlow } from "@/test/samples";
 import { FlowBeams } from "./flow-beams";
 import { FlowBeamsMotion } from "./flow-beams-motion";
 

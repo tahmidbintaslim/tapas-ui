@@ -1,7 +1,6 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { Quote, Star } from "lucide-react";
-import Image from "next/image";
 import React from "react";
 
 export interface TestimonialCardProps extends Omit<React.ComponentProps<"div">, "children"> {
@@ -84,8 +83,8 @@ export const TestimonialCard = React.memo<TestimonialCardProps>(({
                         className={cn(
                             "w-4 h-4",
                             i < value
-                                ? "text-yellow-400 fill-current"
-                                : "text-gray-300"
+                                ? "text-primary fill-current"
+                                : "text-muted-foreground/40"
                         )}
                     />
                 ))}
@@ -124,12 +123,14 @@ export const TestimonialCard = React.memo<TestimonialCardProps>(({
                     {/* Author: the name is right here, so the avatar is decorative (alt="") */}
                     <figcaption className="flex items-center space-x-4">
                         {avatar ? (
-                            <Image
+                            // eslint-disable-next-line @next/next/no-img-element -- plain img keeps the section framework-agnostic
+                            <img
                                 src={avatar}
                                 alt=""
                                 width={48}
                                 height={48}
-                                className="rounded-full object-cover border-2 border-primary/10"
+                                loading="lazy"
+                                className="size-12 rounded-full object-cover border-2 border-primary/10"
                             />
                         ) : (
                             <div aria-hidden="true" className="w-12 h-12 rounded-full bg-gradient-to-br from-primary/20 to-primary/40 flex items-center justify-center">

@@ -22,7 +22,7 @@ export interface FooterProps extends React.ComponentProps<"footer"> {
 export function Footer({ brand, columns, note, className, ...props }: FooterProps) {
   return (
     <footer className={cn("border-t px-4 py-12", className)} {...props}>
-      <div className="mx-auto flex max-w-5xl flex-col gap-8 md:flex-row md:justify-between">
+      <div className="mx-auto flex max-w-6xl flex-col gap-8 md:flex-row md:justify-between">
         <p className="text-xl font-bold">{brand}</p>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-3">
           {columns.map((column) => (
@@ -41,7 +41,7 @@ export function Footer({ brand, columns, note, className, ...props }: FooterProp
           ))}
         </nav>
       </div>
-      {note && <p className="mx-auto mt-8 max-w-5xl text-sm text-muted-foreground">{note}</p>}
+      {note && <p className="mx-auto mt-8 max-w-6xl text-sm text-muted-foreground">{note}</p>}
     </footer>
   );
 }

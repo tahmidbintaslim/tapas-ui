@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs";
-import { sampleSpotlightCards } from "@/app/docs/_content-fx";
+import { sampleSpotlightCards } from "@/test/samples";
 import { SpotlightCards } from "./spotlight-cards";
 import { SpotlightCardsMotion } from "./spotlight-cards-motion";
 

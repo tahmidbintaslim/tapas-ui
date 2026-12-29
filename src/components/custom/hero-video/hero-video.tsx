@@ -24,12 +24,12 @@ export function HeroVideoCopy({ titleAs: TitleTag = "h1", eyebrow, title, descri
       {(primaryAction || secondaryAction) && (
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           {primaryAction && (
-            <Button asChild size="lg">
+            <Button asChild size="lg" className="h-11 px-6">
               <a href={primaryAction.href}>{primaryAction.label}</a>
             </Button>
           )}
           {secondaryAction && (
-            <Button asChild size="lg" variant="outline">
+            <Button asChild size="lg" variant="outline" className="h-11 px-6">
               <a href={secondaryAction.href}>{secondaryAction.label}</a>
             </Button>
           )}

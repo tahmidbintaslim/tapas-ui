@@ -36,7 +36,7 @@ export default function Installation() {
         </P>
         <CodeBlock
           label="app/page.tsx"
-          code={`import { Hero } from "@/components/custom/hero";
+          code={`import { Hero } from "@/components/custom/hero/hero";
 
 export default function Page() {
   return (
@@ -48,6 +48,14 @@ export default function Page() {
   );
 }`}
         />
+      </section>
+      <section aria-labelledby="font" className="space-y-4">
+        <H2 id="font">If your text shows in a serif font</H2>
+        <P>
+          A new Next.js app names its font <C>--font-geist-sans</C>, but <C>shadcn init</C> can leave{" "}
+          <C>--font-sans</C> pointing at itself. Fix that one line in <C>app/globals.css</C>:
+        </P>
+        <CodeBlock label="app/globals.css" code={`@theme inline {\n  --font-sans: var(--font-geist-sans);\n}`} />
       </section>
       <section aria-labelledby="ai" className="space-y-4">
         <H2 id="ai">With an AI coding tool</H2>
@@ -61,8 +69,8 @@ export default function Page() {
       <section aria-labelledby="requirements" className="space-y-4">
         <H2 id="requirements">Requirements</H2>
         <P>
-          React 19, Tailwind CSS v4 and shadcn/ui. The testimonial and blog cards use <C>next/image</C>, so they need
-          Next.js; the other sections work in any React app with the shadcn setup.
+          React 19, Tailwind CSS v4 and shadcn/ui. The sections work in any React app with the shadcn setup; only the
+          waitlist route is written for Next.js.
         </P>
       </section>
     </article>

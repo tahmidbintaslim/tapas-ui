@@ -18,7 +18,7 @@ export function CtaBannerMotion(props: CtaBannerProps) {
   return (
     <motion.section
       className={cn(
-        "relative flex flex-col items-center gap-4 overflow-hidden rounded-xl bg-primary px-6 py-12 text-center text-primary-foreground",
+        "relative mx-auto my-16 flex w-[calc(100%-2rem)] max-w-6xl flex-col items-center gap-4 overflow-hidden rounded-2xl bg-primary px-6 py-16 text-center text-primary-foreground",
         className,
       )}
       {...(on ? { initial: "rest", animate: "rest", whileHover: "hover", whileFocus: "hover" } : {})}
@@ -33,9 +33,9 @@ export function CtaBannerMotion(props: CtaBannerProps) {
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
         />
       )}
-      <h2 className="relative text-3xl font-bold">{title}</h2>
+      <h2 className="relative text-3xl font-bold tracking-tight text-balance sm:text-4xl">{title}</h2>
       {description && <p className="relative max-w-xl opacity-90">{description}</p>}
-      <Button asChild variant="secondary" size="lg" className="relative">
+      <Button asChild variant="secondary" size="lg" className="relative h-11 px-6">
         <a href={actionHref}>{actionLabel}</a>
       </Button>
     </motion.section>

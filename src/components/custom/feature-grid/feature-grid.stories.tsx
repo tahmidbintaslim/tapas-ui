@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs";
-import { sampleFeatures } from "@/app/docs/_content-sections";
+import { sampleFeatures } from "@/test/samples";
 import { FeatureGrid } from "./feature-grid";
 import { FeatureGridMotion } from "./feature-grid-motion";
 

@@ -20,11 +20,11 @@ export function NotFoundCopy({ titleAs: TitleTag = "h1", title, description, hom
       <TitleTag className="mt-6 text-3xl font-bold tracking-tight">{title}</TitleTag>
       <p className="mx-auto mt-3 max-w-md text-pretty text-muted-foreground">{description}</p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <Button asChild size="lg">
+        <Button asChild size="lg" className="h-11 px-6">
           <a href={home.href}>{home.label}</a>
         </Button>
         {links?.map((l) => (
-          <Button key={l.href} asChild size="lg" variant="outline">
+          <Button key={l.href} asChild size="lg" variant="outline" className="h-11 px-6">
             <a href={l.href}>{l.label}</a>
           </Button>
         ))}

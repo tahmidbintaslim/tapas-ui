@@ -137,7 +137,7 @@ export const PricingCard = React.memo<PricingCardProps>(({
                     {features.map((feature, index) => (
                         <li key={index} className="flex items-center space-x-3">
                             {feature.included ? (
-                                <Check aria-hidden="true" className="w-5 h-5 text-success flex-shrink-0" />
+                                <Check aria-hidden="true" className="w-5 h-5 text-primary flex-shrink-0" />
                             ) : (
                                 <X aria-hidden="true" className="w-5 h-5 text-destructive flex-shrink-0" />
                             )}
@@ -161,7 +161,7 @@ export const PricingCard = React.memo<PricingCardProps>(({
                     type="button"
                     onClick={onSelect}
                     aria-describedby={nameId}
-                    className="w-full"
+                    className="h-11 w-full"
                     variant={popular ? "default" : "outline"}
                     size="lg"
                 >

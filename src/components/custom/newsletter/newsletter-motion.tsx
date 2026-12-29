@@ -48,7 +48,7 @@ export function NewsletterMotion({
   };
 
   return (
-    <section className={cn("mx-auto max-w-5xl px-4 py-16", className)} {...props}>
+    <section className={cn("mx-auto max-w-6xl px-4 py-16", className)} {...props}>
       <div className="flex flex-col gap-6 rounded-2xl border bg-card p-8 sm:p-10 md:flex-row md:items-center md:justify-between">
         <div className="max-w-md">
           <h2 className="text-2xl font-bold tracking-tight">{title}</h2>
@@ -79,7 +79,7 @@ export function NewsletterMotion({
                   disabled={status === "sending"}
                   className={inputClass}
                 />
-                <Button type="submit" disabled={status === "sending"}>
+                <Button type="submit" disabled={status === "sending"} className="h-11 px-6">
                   {status === "sending" ? "Sending…" : buttonLabel}
                 </Button>
                 <Honeypot name={honeypotName} />

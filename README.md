@@ -323,12 +323,12 @@ Each installs with `npx shadcn@latest add https://tapas.tahmid.space/r/<name>.js
 | `interactive-card` | Title, description, optional badge, custom content and an action button. | yes |
 | `pricing-card` | Plan name, price, included and excluded features, and a call to action. | yes |
 | `statistics-card` | A metric with an optional icon and an up, down or flat percentage change. | yes |
-| `testimonial-card` | A quote with author, role, company, optional avatar and a star rating. Uses next/image. | yes |
+| `testimonial-card` | A quote with author, role, company, optional avatar and a star rating. | yes |
 | `feature-card` | An icon, title, description, optional badge and call to action, vertical or horizontal. | yes |
-| `blog-card` | Title, excerpt, author, date, read time, category and cover image in three layouts. Uses next/image. | yes |
+| `blog-card` | Title, excerpt, author, date, read time, category and cover image in three layouts. | yes |
 
 ```tsx
-import { Faq } from "@/components/custom/faq";
+import { Faq } from "@/components/custom/faq/faq";
 
 <Faq items={[{ question: "Is there a free plan?", answer: "Yes, for one project." }]} />;
 ```
@@ -371,8 +371,8 @@ Two things worth knowing up front:
 
 - Each section takes a `className` merged onto its root with `tailwind-merge`,
   and passes any other attribute (`id`, `aria-*`, `data-*`, `ref`) to the root.
-- The testimonial and blog cards use `next/image`, so they need Next.js; their
-  images must be in `public/` or allowed in `images.remotePatterns`.
+- The waitlist and newsletter forms post to a URL you give them. `waitlist-api`
+  installs a ready Next.js route at `app/api/waitlist/route.ts`.
 
 ## Deployment
 
