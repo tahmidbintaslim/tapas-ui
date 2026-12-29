@@ -14,19 +14,21 @@ import { PricingCard } from "@/components/custom/pricing-card/pricing-card";
 import { SpotlightCardsMotion } from "@/components/custom/spotlight-cards/spotlight-cards-motion";
 import { StickyShowcaseMotion } from "@/components/custom/sticky-showcase/sticky-showcase-motion";
 import { TerminalDemoMotion } from "@/components/custom/terminal-demo/terminal-demo-motion";
+import Image from "next/image";
 import Link from "next/link";
-import { CopyCommand } from "./_site/copy-command";
-import { GITHUB_URL, GOOD_FIRST_ISSUES_URL, installCommand } from "./_site/links";
+import { GITHUB_URL, GOOD_FIRST_ISSUES_URL } from "./_site/links";
 import { SECTIONS, getSection } from "./_site/sections";
 import { SiteFooter } from "./_site/site-footer";
 import { SiteHeader } from "./_site/site-header";
-import { SectionCard } from "./_site/section-card";
+import { Compare } from "./_landing/compare";
 import { HeroCanvas } from "./_landing/hero-canvas";
 import { HeroMark } from "./_landing/hero-mark";
+import { Jobs } from "./_landing/jobs";
 import { LaunchDemo } from "./_landing/launch-demo";
 import { PageBuilder } from "./_landing/page-builder";
 import { Playground } from "./_landing/playground";
 import { Pricing } from "./_landing/pricing";
+import { StartWith } from "./_landing/start-with";
 import { PLAYGROUND } from "./_landing/playground-data";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -40,20 +42,20 @@ export const metadata = { alternates: { canonical: "/" } };
 
 /** What a launch page has to do, and the sections that do it. */
 const JOBS = [
-  { title: "Collect sign-ups", color: "text-saffron", body: "Forms that post to your API, work without JavaScript and carry a spam trap.", slugs: ["hero-waitlist", "newsletter", "coming-soon"] },
-  { title: "Price it and get paid", color: "text-paprika", body: "Plans with a monthly and yearly switch, and buttons that take any checkout link.", slugs: ["pricing-table", "comparison-table", "pricing-card"] },
-  { title: "Explain the product", color: "text-olive", body: "Heroes and feature layouts that show your product, not ours.", slugs: ["hero-split", "feature-rows", "bento-grid"] },
-  { title: "Answer questions, earn trust", color: "text-saffron", body: "FAQ, quotes and numbers, readable by screen readers and search engines.", slugs: ["faq", "testimonials-wall", "stats-band"] },
+  { title: "Collect sign-ups", body: "Forms that post to your API.", slugs: ["hero-waitlist", "newsletter", "coming-soon"] },
+  { title: "Price it and get paid", body: "Any checkout link, monthly or yearly.", slugs: ["pricing-table", "comparison-table", "pricing-card"] },
+  { title: "Explain the product", body: "Heroes and layouts for your product.", slugs: ["hero-split", "feature-rows", "bento-grid"] },
+  { title: "Answer questions, earn trust", body: "FAQ, quotes and numbers.", slugs: ["faq", "testimonials-wall", "stats-band"] },
 ];
 
 /** Launch-day work each section already does. Facts about the code, not usage numbers. */
 const DONE = [
-  { title: "Stores emails", description: "Waitlist and newsletter forms post to your own API route and work without JavaScript.", icon: <Inbox /> },
-  { title: "Takes payments", description: "Every pricing button takes any checkout link, monthly and yearly.", icon: <CreditCard /> },
-  { title: "Blocks spam", description: "A hidden honeypot field catches bots without a puzzle for people.", icon: <ShieldCheck /> },
-  { title: "Accessible", description: "Semantic HTML, keyboard support, reduced motion and AA contrast in light and dark.", icon: <PersonStanding /> },
-  { title: "Uses your theme", description: "Only shadcn tokens, so every section picks up your colors and radius.", icon: <Palette /> },
-  { title: "Agent-ready", description: "Claude Code, Cursor or any agent with the shadcn MCP server can install them.", icon: <Bot /> },
+  { title: "Stores emails", description: "Forms post to your API route, even without JavaScript.", icon: <Inbox /> },
+  { title: "Takes payments", description: "Pricing buttons take any checkout link.", icon: <CreditCard /> },
+  { title: "Blocks spam", description: "A hidden field catches bots. No puzzles.", icon: <ShieldCheck /> },
+  { title: "Accessible", description: "Keyboard, reduced motion and AA contrast.", icon: <PersonStanding /> },
+  { title: "Uses your theme", description: "Sections pick up your colors and radius.", icon: <Palette /> },
+  { title: "Agent-ready", description: "Claude Code, Codex and Cursor can install them.", icon: <Bot /> },
 ];
 
 /** What happens when a visitor joins, using the real waitlist route in the demo sites. */
@@ -170,11 +172,12 @@ export default function Home() {
                 </span>
               </>
             }
-            description={`${SECTIONS.length} free sections, ${TEMPLATES.length} page templates and ${DEMOS.length} working demo sites for Next.js and shadcn/ui. Copy them in, or let Claude Code, Cursor or any agent with the shadcn MCP server install them.`}
-            primaryAction={{ label: "Get started (free)", href: "/docs/installation" }}
+            description={`${SECTIONS.length} free Next.js sections with working forms, checkout links and spam checks.`}
+            primaryAction={{ label: "Browse sections", href: "/docs/sections" }}
+            secondaryAction={{ label: "Install guide", href: "/docs/installation" }}
           >
-            <div className="relative mx-auto mt-4 flex max-w-md justify-center">
-              <CopyCommand command={installCommand("hero-waitlist")} className="h-11 w-full" />
+            <div className="relative mt-10">
+              <StartWith />
             </div>
             <LaunchDemo />
           </DotFieldMotion>
@@ -195,12 +198,24 @@ export default function Home() {
             logos={[{ name: "Next.js" }, { name: "React 19" }, { name: "shadcn/ui" }, { name: "Tailwind CSS v4" }, { name: "TypeScript" }, { name: "Motion" }, { name: "Server Components" }]}
           />
 
-          <SpotlightCardsMotion className="py-24" title="Already done in every section" description="The launch-day work you would otherwise write yourself." items={DONE} />
+          <SpotlightCardsMotion className="py-24" title="Already done in every section" description="The launch-day work, included." items={DONE} />
 
           <TextRevealMotion
             className="border-t"
             text="Most landing page kits stop at how it looks. Tapas sections also do the launch-day work: the form stores the email, the button takes the payment, and the page still reads with JavaScript off."
           />
+
+          <section aria-labelledby="compare-title" className="border-t">
+            <Reveal className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
+              <h2 id="compare-title" className="max-w-2xl text-4xl leading-tight font-semibold tracking-[-0.03em] text-balance sm:text-[44px]">
+                How it compares.
+              </h2>
+              <p className="mt-4 mb-12 max-w-2xl text-pretty text-muted-foreground">
+                All good kits, for different jobs.
+              </p>
+              <Compare sections={SECTIONS.length} templates={TEMPLATES.length} />
+            </Reveal>
+          </section>
 
           <FlowBeamsMotion
             className="border-t py-24"
@@ -264,22 +279,15 @@ export default function Home() {
                 </Link>
               </Button>
             </div>
-            {JOBS.map((job) => (
-              <div key={job.title} className="mt-16">
-                <h3 className={`text-2xl font-semibold tracking-tight ${job.color}`}>{job.title}</h3>
-                <p className="mt-2 max-w-xl text-muted-foreground">{job.body}</p>
-                <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                  {job.slugs.map((slug) => {
-                    const section = getSection(slug);
-                    return section ? (
-                      <li key={slug}>
-                        <SectionCard section={section} headingLevel="h4" />
-                      </li>
-                    ) : null;
-                  })}
-                </ul>
-              </div>
-            ))}
+            <div className="mt-14">
+              <Jobs
+                jobs={JOBS.map(({ title, body, slugs }) => ({
+                  title,
+                  body,
+                  sections: slugs.flatMap((slug) => getSection(slug) ?? []).map((s) => ({ slug: s.slug, title: s.title })),
+                }))}
+              />
+            </div>
           </Reveal>
         </section>
 
@@ -299,6 +307,9 @@ export default function Home() {
                     href={d.href}
                     className="group flex h-full flex-col gap-3 rounded-2xl border bg-card p-6 transition-[border-color,translate] duration-300 hover:border-brand/50 focus-visible:outline-2 focus-visible:outline-brand motion-safe:hover:-translate-y-1"
                   >
+                    <span className="mb-3 block aspect-[4/3] overflow-hidden rounded-xl border [container-type:size]">
+                      <Image src={`/previews/site-${d.name.toLowerCase()}.jpg`} alt="" width={1280} height={2000} sizes="(min-width: 768px) 33vw, 100vw" className="site-pan h-auto w-full" />
+                    </span>
                     <h3 className="text-xl font-semibold tracking-tight">{d.name}</h3>
                     <p className="text-muted-foreground">{d.body}</p>
                     <span className="mt-auto inline-flex items-center gap-1.5 pt-2 text-sm font-medium text-brand">

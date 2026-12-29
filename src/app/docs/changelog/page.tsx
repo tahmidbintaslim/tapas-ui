@@ -11,6 +11,14 @@ export const metadata = pageMeta(
 /** Hand-written from the merged pull requests on main. Dates are merge dates. */
 const RELEASES: { date: string; label: string; items: { pr: number; text: string }[] }[] = [
   {
+    date: "2026-12-29",
+    label: "29 December 2026",
+    items: [
+      { pr: 98, text: "Every docs example now compiles in a fresh Next.js app, sample forms no longer end on an error page, and the waitlist route installs with one command." },
+      { pr: 99, text: "The home page starts you in Claude Code, Codex, Cursor, v0 or the terminal, compares Tapas with four other kits, and the page builder builds a page as you watch." },
+    ],
+  },
+  {
     date: "2026-12-07",
     label: "7 December 2026",
     items: [{ pr: 65, text: "The CLI is on npm as @tapas-ui/cli: npx @tapas-ui/cli add hero-waitlist." }],

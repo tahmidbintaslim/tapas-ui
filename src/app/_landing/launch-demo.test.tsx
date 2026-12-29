@@ -21,6 +21,12 @@ it("rejects a bad email with a clear message", () => {
   expect(screen.getByRole("status").textContent).toMatch(/doesn't look right/);
 });
 
+it("shows what happens to a bot", () => {
+  render(<LaunchDemo />);
+  fireEvent.click(screen.getByRole("button", { name: "Act like a bot" }));
+  expect(screen.getByRole("status").textContent).toMatch(/nothing reaches your list/);
+});
+
 it("shows no checkout link on the homepage demo", () => {
   render(<LaunchDemo />);
   expect(screen.queryByRole("link")).toBeNull();

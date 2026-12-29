@@ -230,10 +230,44 @@
   }
 }
 
+/* The demo site screenshots scroll inside their frames. Without scroll timelines they sit still. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .site-pan {
+      animation: site-pan linear both;
+      animation-timeline: view();
+      animation-range: contain 0% exit 40%;
+    }
+  }
+}
+/* The frame is a size container: stop when the picture's bottom edge meets it. */
+@keyframes site-pan {
+  to {
+    transform: translateY(calc(-100% + 100cqh));
+  }
+}
+
+/* Page builder: a section grows into the page during the opening sequence. */
+@keyframes section-in {
+  from {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+  to {
+    grid-template-rows: 1fr;
+  }
+}
 /* Landing hero demo: each check line slides in. */
 @keyframes launch-step {
   from {
     opacity: 0;
     transform: translateY(6px);
+  }
+}
+/* Launch jobs: the previews of the picked job rise in. */
+@keyframes job-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
   }
 }
