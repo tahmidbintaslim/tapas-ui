@@ -28,7 +28,7 @@ export function StarButton({
       <a href={GITHUB_URL}>
         <Star aria-hidden="true" />
         Star on GitHub
-        {count !== null && (
+        {!!count && (
           <span
             key={count}
             className={cn(

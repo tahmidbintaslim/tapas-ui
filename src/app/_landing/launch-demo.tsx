@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Check } from "lucide-react";
 import React from "react";
 
-// Same shape check as the real waitlist route (src/app/examples/_lib/waitlist.ts).
+// Same shape check as the real waitlist route (src/registry/waitlist-api/route.ts).
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // The server render and the first hydration render must be inert. Once React
@@ -23,7 +23,7 @@ export function LaunchDemo() {
   const id = React.useId();
   const ready = React.useSyncExternalStore(subscribe, clientReady, serverReady);
   const emailInput = React.useRef<HTMLInputElement>(null);
-  const [result, setResult] = React.useState<"ok" | "invalid" | null>(null);
+  const [result, setResult] = React.useState<"ok" | "invalid" | "bot" | null>(null);
 
   const submit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -54,6 +54,12 @@ export function LaunchDemo() {
           Join the waitlist
         </Button>
       </form>
+      <p className="mt-2 flex flex-wrap items-center gap-x-4 text-sm text-muted-foreground">
+        Or try to break it:
+        <button type="button" disabled={!ready} onClick={() => setResult("bot")} className="min-h-6 font-medium text-foreground underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-brand [@media(pointer:coarse)]:min-h-11">
+          Act like a bot
+        </button>
+      </p>
       <noscript><p className="mt-2 text-sm text-muted-foreground">Enable JavaScript to try this browser-only demo.</p></noscript>
       <div role="status" className="mt-3 min-h-[5.5rem] text-sm">
         {result === "invalid" && <p className="text-paprika">That email doesn&apos;t look right. Please check it and try again.</p>}
@@ -69,6 +75,9 @@ export function LaunchDemo() {
             </ul>
             <p className="mt-2 text-xs text-muted-foreground">This is a demo, so nothing was stored. In your project the same form posts to your API route.</p>
           </>
+        )}
+        {result === "bot" && (
+          <p>The bot filled the hidden field. It gets a normal success page, and nothing reaches your list.</p>
         )}
         {result === null && (
           <p className="text-muted-foreground">Try a fictional sample address to see what the section does. Nothing is stored here.</p>

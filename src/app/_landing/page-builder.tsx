@@ -99,7 +99,7 @@ function Section({
       );
     case "hero":
       return heroLayout === "split" ? (
-        <HeroSplit {...hero} media={<SampleChart />} className="py-12" />
+        <HeroSplit {...hero} media={<SampleChart />} className="px-6 py-12 lg:px-10" />
       ) : (
         <Hero {...hero} className="py-12" />
       );
@@ -258,131 +258,165 @@ function Section({
   }
 }
 
+/** The page builds itself once after load, then waits for the visitor. Ends within 4 seconds. */
+const ASSEMBLY: { at: number; add?: SectionId; layout?: "split" }[] = [
+  { at: 900, add: "logos" },
+  { at: 1800, layout: "split" },
+  { at: 2700, add: "features" },
+  { at: 3400, add: "faq" },
+];
+
 /**
- * The landing page's live demo: toggle sections on and off and watch a page
- * built only from Tapas sections re-lay itself out, in the color you pick.
+ * The landing page's live demo: a page built only from Tapas sections puts
+ * itself together, then the visitor toggles sections, layout and color.
  */
 export function PageBuilder() {
   const reduced = useReducedMotionPref() !== false;
+  const viewport = React.useRef<HTMLDivElement>(null);
+  const touched = React.useRef(false);
   const [on, setOn] = React.useState<Set<SectionId>>(
     () => new Set(["navbar", "hero", "pricing"]),
   );
   const [heroLayout, setHeroLayout] = React.useState<"centered" | "split">(
     "centered",
   );
+  // Sections added by the opening sequence grow in with CSS. A view transition
+  // would freeze the whole page for a moment the visitor did not ask for.
+  const [assembled, setAssembled] = React.useState<SectionId[]>([]);
+
+  React.useEffect(() => {
+    if (reduced) return;
+    const timers = ASSEMBLY.map((step) =>
+      window.setTimeout(() => {
+        if (touched.current) return;
+        const { add } = step;
+        if (add) {
+          setAssembled((prev) => [...prev, add]);
+          setOn((prev) => new Set(prev).add(add));
+        }
+        if (step.layout) setHeroLayout(step.layout);
+      }, step.at),
+    );
+    return () => timers.forEach((t) => window.clearTimeout(t));
+  }, [reduced]);
+
   // Changes run inside a view transition where the browser supports it, so
   // sections slide into their new places with no animation library. With
   // reduced motion, or without support, the page simply updates.
   const transition = (update: () => void) => {
+    touched.current = true;
     if (reduced || typeof document === "undefined" || !document.startViewTransition) return update();
     document.startViewTransition(() => flushSync(update));
   };
-  const toggle = (id: SectionId) =>
-    transition(() =>
-      setOn((prev) => {
-        const next = new Set(prev);
-        if (next.has(id)) next.delete(id);
-        else next.add(id);
-        return next;
-      }),
-    );
+  const toggle = (id: SectionId) => {
+    const adding = !on.has(id);
+    transition(() => {
+      flushSync(() => {
+        setAssembled([]);
+        setOn((prev) => {
+          const next = new Set(prev);
+          if (next.has(id)) next.delete(id);
+          else next.add(id);
+          return next;
+        });
+      });
+      // Bring what was just added into the browser window.
+      const el = viewport.current?.querySelector<HTMLElement>(`[data-section="${id}"]`);
+      if (adding && el && viewport.current) viewport.current.scrollTop = el.offsetTop - 80;
+    });
+  };
   const active = CHIPS.filter((c) => on.has(c.id));
 
   return (
-    <div className="theme-showcase">
-      <div className="flex flex-col items-center gap-3">
-        <div
-          role="group"
-          aria-label="Sections on the example page"
-          className="flex flex-wrap justify-center gap-2"
-        >
-          {CHIPS.map((chip) => {
-            const pressed = on.has(chip.id);
-            return (
-              <button
-                key={chip.id}
-                type="button"
-                aria-pressed={pressed}
-                onClick={() => toggle(chip.id)}
-                className={cn(
-                  "[@media(pointer:coarse)]:min-h-11 rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
-                  pressed
-                    ? "border-brand/60 bg-brand/15 text-foreground"
-                    : "bg-card text-muted-foreground hover:text-foreground",
-                )}
+    <figure className="theme-showcase" onPointerDown={() => (touched.current = true)}>
+      <div className="overflow-hidden rounded-2xl border bg-card shadow-[0_40px_120px_-40px_color-mix(in_oklch,var(--brand)_45%,transparent)] lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
+        <div className="flex flex-col gap-4 border-b p-4 lg:gap-6 lg:border-r lg:border-b-0 lg:p-5">
+          <div
+            role="group"
+            aria-label="Sections on the example page"
+            className="-mx-4 flex gap-2 overflow-x-auto px-4 py-1 lg:mx-0 lg:flex-col lg:gap-0.5 lg:overflow-visible lg:p-0"
+          >
+            {CHIPS.map((chip) => {
+              const pressed = on.has(chip.id);
+              return (
+                <button
+                  key={chip.id}
+                  type="button"
+                  aria-pressed={pressed}
+                  onClick={() => toggle(chip.id)}
+                  className={cn(
+                    "group flex shrink-0 items-center justify-between gap-3 rounded-full border px-4 py-1.5 text-[15px] font-medium transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-brand max-lg:min-h-11 lg:rounded-md lg:border-transparent lg:px-2.5 lg:hover:bg-muted",
+                    pressed ? "text-foreground max-lg:border-brand max-lg:bg-brand/15" : "text-muted-foreground",
+                  )}
+                >
+                  {chip.label}
+                  <span
+                    aria-hidden="true"
+                    className={cn("hidden h-5 w-8 rounded-full p-0.5 transition-colors lg:block", pressed ? "bg-brand" : "bg-foreground/20")}
+                  >
+                    <span className={cn("block size-4 rounded-full bg-background transition-transform motion-reduce:transition-none", pressed && "translate-x-3")} />
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-[15px] text-muted-foreground lg:mt-auto lg:flex-col lg:items-stretch lg:border-t lg:pt-5">
+            <fieldset className="flex items-center gap-2 lg:block">
+              <legend className="sr-only">Theme color for the example page</legend>
+              <span aria-hidden="true">Theme</span>
+              <ThemeSwatches name="builder-theme" defaultValue="orange" className="lg:mt-1.5 lg:-ml-1" />
+            </fieldset>
+            <div className="flex items-center gap-2 lg:justify-between">
+              <label htmlFor="builder-hero-layout">Hero layout</label>
+              <select
+                id="builder-hero-layout"
+                value={heroLayout}
+                onChange={(e) => {
+                  const value = e.target.value as "centered" | "split";
+                  transition(() => setHeroLayout(value));
+                }}
+                className="rounded-md border bg-card px-2 py-1 text-base text-foreground focus-visible:outline-2 focus-visible:outline-brand max-lg:min-h-11"
               >
-                {chip.label}
-              </button>
-            );
-          })}
-        </div>
-        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13px] text-muted-foreground">
-          <fieldset className="flex items-center gap-2">
-            <legend className="sr-only">
-              Theme color for the example page
-            </legend>
-            <span aria-hidden="true">Theme</span>
-            <ThemeSwatches name="builder-theme" defaultValue="orange" />
-          </fieldset>
-          <div className="flex items-center gap-2">
-            <label htmlFor="builder-hero-layout">Hero layout</label>
-            <select
-              id="builder-hero-layout"
-              value={heroLayout}
-              onChange={(e) => {
-                const value = e.target.value as "centered" | "split";
-                transition(() => setHeroLayout(value));
-              }}
-              className="rounded-md border bg-card px-2 py-1 text-base text-foreground md:text-[13px] focus-visible:outline-2 focus-visible:outline-brand"
-            >
-              <option value="centered">Centered</option>
-              <option value="split">Split</option>
-            </select>
+                <option value="centered">Centered</option>
+                <option value="split">Split</option>
+              </select>
+            </div>
           </div>
         </div>
-      </div>
-
-      <figure className="mt-5">
-        <div className="overflow-hidden rounded-2xl border bg-card shadow-[0_30px_120px_-30px_color-mix(in_oklch,var(--brand)_35%,transparent)]">
-          <div
-            aria-hidden="true"
-            className="flex items-center gap-2 border-b px-4 py-3"
-          >
-            <span className="size-2.5 rounded-full bg-muted-foreground/30" />
-            <span className="size-2.5 rounded-full bg-muted-foreground/30" />
-            <span className="size-2.5 rounded-full bg-muted-foreground/30" />
-            <span className="ml-2 rounded-md bg-background px-3 py-1 font-mono text-xs text-muted-foreground">
-              acme-analytics.example
-            </span>
-          </div>
+        <div
+          ref={viewport}
+          role="region"
+          aria-label="Example page"
+          tabIndex={0}
+          className="relative h-[32rem] overflow-y-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand lg:h-[38rem]"
+        >
           {/* inert: the demo's links go nowhere, so keep them out of tab order and the a11y tree. */}
-          <div
-            inert
-            className="theme-demo light min-h-64 bg-background text-foreground"
-          >
+          <div inert className="theme-demo light min-h-full bg-background text-foreground">
             {active.length === 0 ? (
-              <p className="grid min-h-64 place-items-center text-sm text-muted-foreground">
+              <p className="grid min-h-[32rem] place-items-center text-muted-foreground">
                 Add a section to start your page.
               </p>
             ) : (
               active.map((chip) => (
                 <div
                   key={chip.id}
+                  data-section={chip.id}
                   // A name per section lets the view transition move each one to its new place.
                   style={{ viewTransitionName: `builder-${chip.id}` }}
-                  className={cn(chip.id === "logos" && "bg-muted/50")}
+                  className={cn("grid", chip.id === "logos" && "bg-muted/50", assembled.includes(chip.id) && "motion-safe:animate-[section-in_0.7s_cubic-bezier(0.16,1,0.3,1)]")}
                 >
-                  <Section id={chip.id} heroLayout={heroLayout} />
+                  <div className="min-h-0 min-w-0 overflow-clip">
+                    <Section id={chip.id} heroLayout={heroLayout} />
+                  </div>
                 </div>
               ))
             )}
           </div>
         </div>
-        <figcaption className="mt-4 text-center text-xs text-muted-foreground">
-          Every part of this example is a Tapas section. Acme Analytics and its
-          prices are made up.
-        </figcaption>
-      </figure>
-    </div>
+      </div>
+      <figcaption className="mt-4 text-sm text-muted-foreground">
+        Every part of this page is a Tapas section. Acme Analytics and its prices are made up.
+      </figcaption>
+    </figure>
   );
 }

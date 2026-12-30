@@ -1,5 +1,5 @@
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { PageBuilder } from "./page-builder";
 
 describe("PageBuilder", () => {
@@ -42,6 +42,27 @@ describe("PageBuilder", () => {
     render(<PageBuilder />);
     for (const name of ["Navbar", "Hero", "Pricing"]) fireEvent.click(screen.getByRole("button", { name }));
     expect(await screen.findByText("Add a section to start your page.")).toBeTruthy();
+  });
+});
+
+describe("PageBuilder opening sequence", () => {
+  afterEach(() => vi.useRealTimers());
+  const pressed = (name: string) => screen.getByRole("button", { name }).getAttribute("aria-pressed");
+
+  it("adds sections by itself, and stops within five seconds", () => {
+    vi.useFakeTimers();
+    render(<PageBuilder />);
+    act(() => void vi.advanceTimersByTime(5000));
+    expect(["Logo cloud", "Features", "FAQ"].map(pressed)).toEqual(["true", "true", "true"]);
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it("leaves the page alone once the visitor takes over", () => {
+    vi.useFakeTimers();
+    render(<PageBuilder />);
+    fireEvent.click(screen.getByRole("button", { name: "Stats" }));
+    act(() => void vi.advanceTimersByTime(5000));
+    expect(["Stats", "Logo cloud", "Features", "FAQ"].map(pressed)).toEqual(["true", "false", "false", "false"]);
   });
 });
 
