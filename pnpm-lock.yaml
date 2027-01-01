@@ -111,8 +111,8 @@ importers:
         specifier: ^6.3.1
         version: 6.3.1(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.3))
       chromatic:
-        specifier: 18.19.1
-        version: 18.19.1
+        specifier: 19.0.1
+        version: 19.0.1
       eslint:
         specifier: ^9
         version: 9.39.5(jiti@2.7.0)
@@ -3139,6 +3139,22 @@ packages:
 
   chromatic@18.19.1:
     resolution: {integrity: sha512-ejQXqLqce09Wb1SagdT9/lKKD1nntX2g6Y8ZonBl9y8RftjOTgP22lYmQLHJU0dYssGLWt+PjymlQIM4khAIqw==}
+    engines: {node: '>=22.0.0'}
+    hasBin: true
+    peerDependencies:
+      '@chromatic-com/cypress': ^0.*.* || ^1.0.0
+      '@chromatic-com/playwright': ^0.*.* || ^1.0.0
+      '@chromatic-com/vitest': ^0.*.* || ^1.0.0
+    peerDependenciesMeta:
+      '@chromatic-com/cypress':
+        optional: true
+      '@chromatic-com/playwright':
+        optional: true
+      '@chromatic-com/vitest':
+        optional: true
+
+  chromatic@19.0.1:
+    resolution: {integrity: sha512-zCvY9is+OyD/J/2DCp4sdno2NJUHOywYFN9vK3poJiQl9pF1sOdy8oOyibIYZVUCKynf1BlruG/JPt6UqSpPWw==}
     engines: {node: '>=22.0.0'}
     hasBin: true
     peerDependencies:
@@ -9274,6 +9290,10 @@ snapshots:
       readdirp: 4.1.2
 
   chromatic@18.19.1:
+    dependencies:
+      semver: 7.8.6
+
+  chromatic@19.0.1:
     dependencies:
       semver: 7.8.6
 
